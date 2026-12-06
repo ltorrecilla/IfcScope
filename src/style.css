@@ -1,0 +1,1678 @@
+/* ============================================================ */
+/* style.css — App-specific styles                              */
+/* Tailwind comes from the CDN (see index.html). global.css     */
+/* comes from /public/css/global.css. Anything here is local.   */
+/* ============================================================ */
+
+/* === THEME VARIABLES (ported from IFC_Audit_tabulator) === */
+:root {
+  --color-accent: #2563eb;
+  --color-accent-hover: #1d4ed8;
+  --color-accent-light: #dbeafe;
+  --color-accent-lighthov: #bfdbfe;
+  --color-accent-lighter: #eef2ff;
+
+  --bg-body: #f1f5f9;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f1f5f9;
+
+  --border-light: #e2e8f0;
+  --border-mid: #cbd5e1;
+
+  --text-main: #1e293b;
+  --text-muted: #64748b;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', sans-serif;
+}
+
+/* ============================================================ */
+/* SIDEBAR TABS                                                 */
+/* ============================================================ */
+.tab-btn {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 0 1rem;
+  height: 2.5rem;
+  min-height: 2.5rem;
+  color: #475569;
+  border-radius: 0;
+  transition: all 0.2s;
+  margin-bottom: 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border: none;
+  background: transparent;
+}
+
+.tab-btn:hover:not(:disabled) {
+  background-color: #f1f5f9;
+  color: #0f172a;
+}
+
+.tab-btn.active {
+  background-color: #e2e8f0;
+  color: var(--color-accent);
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 var(--color-accent);
+}
+
+.tab-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.tab-icon {
+  width: 24px;
+  text-align: center;
+  margin-right: 12px;
+  font-size: 1.1em;
+}
+
+/* ============================================================ */
+/* DROP ZONE                                                    */
+/* ============================================================ */
+.drop-zone.dragover {
+  border-color: var(--color-accent) !important;
+  background-color: var(--color-accent-lighter) !important;
+}
+
+/* ============================================================ */
+/* 3D VIEWER                                                    */
+/* ============================================================ */
+#three-container {
+  background: #f3f4f6;
+}
+
+#three-container canvas {
+  display: block;
+  outline: none;
+  cursor: default;
+}
+
+/* ============================================================ */
+/* @thatopen/ui (bim-button) — light theme overrides            */
+/* ============================================================ */
+/* Variables consumed by <bim-button>. Set on the toolbar
+   containers so they don't leak to anywhere else <bim-*> is used. */
+.viewer-gizmo-cluster {
+  --bim-button--bgc: #ffffff;
+  --bim-button--c: var(--text-muted);
+  --bim-button--olc: transparent;
+  --bim-button--rd: 4px;
+  --bim-button--p: 0 8px;
+  --bim-ui_size-4xs: 0;
+  /* hover */
+  --bim-button¦hover--bgc: var(--bg-subtle);
+  --bim-button¦hover--c: var(--text-main);
+  /* active state */
+  --bim-button¦active--bgc: var(--color-accent-light);
+  --bim-button¦active--c: var(--color-accent);
+  --bim-button¦active--olc: var(--color-accent-lighthov);
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 20;
+  display: flex;
+  background: white;
+  border: 1px solid var(--border-light);
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  transition: none !important;
+  animation: none !important;
+}
+
+.viewer-gizmo-cluster bim-button {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0;
+  cursor: pointer;
+}
+
+/* Bottom-center toolbar */
+.viewer-controls {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 4px;
+  background: white;
+  border: 1px solid var(--border-light);
+  border-radius: 6px;
+  padding: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  z-index: 20;
+  transition: none !important;
+  animation: none !important;
+}
+
+.viewer-controls-unused {
+  --bim-button¦hover--bgc: #f1f5f9;
+  --bim-button¦hover--c: #818cf8;
+  --bim-button¦active--bgc: #bfdbfe;
+  --bim-button¦active--c: var(--text-muted);
+  --bim-button¦active--olc: #bfdbfe;
+  --bim-buttonÂ¦hover--bgc: #f1f5f9;
+  --bim-buttonÂ¦hover--c: #818cf8;
+  --bim-buttonÂ¦active--bgc: #bfdbfe;
+  --bim-buttonÂ¦active--c: var(--text-muted);
+  --bim-buttonÂ¦active--olc: #bfdbfe;
+}
+
+.viewer-controls-unused bim-button {
+  color: var(--text-muted);
+  transition: none !important;
+}
+
+.viewer-controls-unused bim-button:hover {
+  color: #818cf8;
+  background: #f1f5f9;
+}
+
+.viewer-controls-unused bim-button[active] {
+  color: var(--text-muted);
+  background: #bfdbfe;
+}
+
+.viewer-controls-unused bim-button,
+.viewer-controls-unused bim-button * {
+  transition: none !important;
+}
+
+.viewer-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 8px;
+  background: white;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: none !important;
+}
+
+.viewer-btn:hover {
+  background: var(--bg-subtle);
+  color: var(--text-main);
+}
+
+.viewer-btn.active,
+.viewer-btn[active] {
+  background: var(--color-accent-light);
+  color: var(--color-accent);
+  border-color: var(--color-accent-lighthov);
+}
+
+.viewer-btn i,
+.viewer-btn svg {
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  transition: none !important;
+  animation: none !important;
+}
+
+.viewer-menu-group {
+  position: relative;
+  display: inline-flex;
+}
+
+.viewer-menu-toggle {
+  gap: 6px;
+}
+
+.viewer-menu-toggle-icon {
+  width: 32px;
+  min-width: 32px;
+  padding: 0;
+}
+
+.viewer-menu-panel {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  transform: translateX(-50%);
+  display: none;
+  min-width: 172px;
+  padding: 4px;
+  flex-direction: column;
+  gap: 4px;
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  border-radius: 6px;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
+  z-index: 35;
+}
+
+.viewer-menu-group.open .viewer-menu-panel {
+  display: flex;
+}
+
+.viewer-menu-panel::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -5px;
+  width: 8px;
+  height: 8px;
+  transform: translateX(-50%) rotate(45deg);
+  background: #ffffff;
+  border-right: 1px solid var(--border-light);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.viewer-menu-item {
+  width: 100%;
+  justify-content: flex-start;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.viewer-menu-item span {
+  line-height: 1;
+}
+
+.viewer-controls,
+.viewer-controls *,
+.viewer-btn * {
+  transition: none !important;
+  animation: none !important;
+}
+
+/* Top-right gizmo cluster */
+
+.viewer-gizmo-btn {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  border: none;
+  border-right: 1px solid var(--border-light);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: none !important;
+  animation: none !important;
+}
+
+.viewer-gizmo-btn:last-child {
+  border-right: none;
+}
+
+.viewer-gizmo-btn:hover {
+  background: var(--bg-subtle);
+  color: var(--color-accent);
+}
+
+.viewer-gizmo-btn i,
+.viewer-gizmo-btn svg {
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+  transition: none !important;
+  animation: none !important;
+}
+
+.viewer-gizmo-cluster *,
+.viewer-gizmo-btn * {
+  transition: none !important;
+  animation: none !important;
+}
+
+/* Loading bar */
+#viewer-progress-container {
+  position: absolute;
+  top: 40px;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: rgba(0, 0, 0, 0.05);
+  z-index: 50;
+}
+
+#viewer-progress-bar {
+  height: 100%;
+  background: var(--color-accent);
+  transition: width 0.1s;
+}
+
+#viewer-loading {
+  position: absolute;
+  top: 56px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(4px);
+  padding: 6px 12px;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+#viewer-loading.hidden {
+  display: none !important;
+}
+
+#dimension-labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 25;
+}
+
+.dimension-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translate(-50%, -50%);
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid var(--border-mid);
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-main);
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14);
+}
+
+.properties-popup {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 380px;
+  min-width: 250px;
+  max-width: 80%;
+  background: white;
+  border-left: 1px solid var(--border-light);
+  box-shadow: -4px 0 20px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  z-index: 25;
+  transition: transform 0.25s ease;
+}
+
+.properties-popup.closed {
+  transform: translateX(100%);
+}
+
+.classifier-popup {
+  width: 360px;
+  min-width: 300px;
+}
+
+.properties-popup-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-light);
+  font-weight: 600;
+  color: var(--text-main);
+  background: var(--bg-subtle);
+}
+
+.prop-popup-close {
+  color: #94a3b8;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 2px;
+}
+
+.prop-popup-close:hover {
+  color: #475569;
+}
+
+/* Properties / Quantities tab bar (floating panel) */
+.prop-popup-tabs {
+  display: flex;
+  gap: 2px;
+  padding: 6px 8px 0;
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.prop-popup-tabs .prop-tab {
+  flex: 1;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #64748b;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.prop-popup-tabs .prop-tab:hover {
+  color: #334155;
+}
+
+.prop-popup-tabs .prop-tab.active {
+  color: #0f172a;
+  border-bottom-color: #2563eb;
+}
+
+#prop-popup-resize-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 4px;
+  cursor: ew-resize;
+  background: transparent;
+  transition: background-color 0.15s;
+  z-index: 50;
+}
+
+#prop-popup-resize-handle:hover,
+#prop-popup-resize-handle.dragging {
+  background: var(--color-accent-lighthov);
+}
+
+body.prop-resizing {
+  user-select: none;
+  cursor: ew-resize;
+}
+
+.classifier-content {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* ===== Settings panel — centered floating window (matches the old
+   IFC_Audit_tabulator controls-popup: rounded, soft drop shadow) ===== */
+.settings-popup {
+  position: absolute;
+  /* Anchor by top edge, not by centre. Tab switches change content height,
+     and a centred popup would slide vertically every time that happens. A
+     fixed top + max-height keeps the panel pinned and lets the tab body
+     scroll internally instead. */
+  top: 72px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 440px;
+  min-width: 320px;
+  max-width: 92%;
+  max-height: calc(100% - 144px);
+  background: white;
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  /* clip header background to the rounded corners */
+  z-index: 40;
+}
+
+/* Tabs at the top of the settings panel */
+.settings-tabs {
+  display: flex;
+  gap: 6px;
+  padding: 10px 10px;
+  border-bottom: 0px solid var(--border-light);
+  background: white;
+  flex-shrink: 0;
+}
+
+.settings-tab {
+  flex: 1;
+  min-height: 32px;
+  border: 1px solid var(--border-light);
+  border-radius: 4px;
+  background: var(--bg-subtle);
+  color: var(--text-main);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.settings-tab:hover {
+  border-color: var(--color-accent-lighthov);
+  color: var(--color-accent);
+}
+
+.settings-tab.active {
+  background: var(--color-accent-light);
+  border-color: var(--color-accent-lighthov);
+  color: var(--color-accent);
+}
+
+.settings-tab-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 4px 0 8px;
+}
+
+.settings-popup.closed {
+  display: none;
+}
+
+.settings-content {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  /* outer wrapper; scrolling lives on .settings-tab-panel */
+  padding: 0;
+}
+
+/* Optional grouping for future sections of options */
+.settings-group-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  padding: 14px 16px 6px;
+}
+
+.settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 16px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.settings-row:last-child {
+  border-bottom: none;
+}
+
+.settings-row-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.settings-row-hint {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+  line-height: 1.4;
+}
+
+.settings-row-control {
+  flex-shrink: 0;
+}
+
+/* Black checkbox. Uses the native input with `accent-color` so the browser
+   draws a stable, correctly-aligned check at any zoom — the earlier
+   pseudo-element checkmark (rotated ::after with a negative margin) is what
+   made the box appear to jump up and down on toggle. The label wrapper exists
+   only to make the surrounding area clickable; we hide the decorative span. */
+.settings-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  line-height: 0;
+  /* prevents the input's inline baseline from nudging the row */
+}
+
+.settings-check input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  border: 1.5px solid #111827;
+  border-radius: 3px;
+  background: #ffffff;
+  cursor: pointer;
+  display: inline-block;
+  vertical-align: middle;
+  position: relative;
+  transition: background-color 0.12s ease;
+}
+
+.settings-check input[type="checkbox"]:checked {
+  background-color: #111827;
+  border-color: #111827;
+}
+
+/* SVG checkmark drawn via background-image — its size is the input's content
+   box, so toggling never changes layout. */
+.settings-check input[type="checkbox"]:checked {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23ffffff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='3,8 7,12 13,4'/></svg>");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 14px 14px;
+}
+
+.settings-check input[type="checkbox"]:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* The decorative span is unused now; hide it for backwards compatibility with
+   any cached markup. */
+.settings-check-box {
+  display: none;
+}
+
+/* Background-color swatch picker */
+.settings-swatches {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.settings-swatch {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  border: 1.5px solid var(--border-mid);
+  cursor: pointer;
+  padding: 0;
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+  transition: transform 0.1s ease, border-color 0.12s ease,
+    box-shadow 0.12s ease;
+}
+
+.settings-swatch:hover {
+  transform: scale(1.06);
+  border-color: var(--text-main);
+}
+
+.settings-swatch.selected {
+  border-color: #111827;
+  box-shadow: 0 0 0 2px #ffffff inset, 0 0 0 1px #111827;
+}
+
+/* Select control */
+.settings-select {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-main);
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  border-radius: 4px;
+  padding: 6px 8px;
+  cursor: pointer;
+}
+
+.settings-select:focus {
+  outline: none;
+  border-color: var(--color-accent);
+}
+
+/* Filter panel: cap the cascading selects so long option labels
+   (model filenames, Pset property keys) can't overflow the popup. */
+#filter-popup .settings-row {
+  gap: 10px;
+}
+
+#filter-popup .settings-row-control {
+  flex: 1;
+  min-width: 0;
+  /* allow the flex item to shrink below content width */
+}
+
+#filter-popup .settings-select {
+  width: 100%;
+  max-width: 100%;
+  text-overflow: ellipsis;
+}
+
+.classifier-tabs {
+  display: flex;
+  gap: 6px;
+  padding: 10px;
+  border-bottom: 1px solid var(--border-light);
+  background: white;
+}
+
+.classifier-tab {
+  flex: 1;
+  min-height: 34px;
+  border: 1px solid var(--border-light);
+  border-radius: 4px;
+  background: var(--bg-subtle);
+  color: var(--text-main);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.classifier-tab:hover {
+  border-color: var(--color-accent-lighthov);
+  color: var(--color-accent);
+}
+
+.classifier-tab.active {
+  background: var(--color-accent-light);
+  border-color: var(--color-accent-lighthov);
+  color: var(--color-accent);
+}
+
+.classifier-groups {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 12px;
+}
+
+.classifier-section {
+  margin-bottom: 14px;
+}
+
+.classifier-section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0 6px;
+  border-bottom: 1px solid var(--border-light);
+  color: var(--color-accent);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.classifier-section-count {
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.classifier-row {
+  display: grid;
+  grid-template-columns: 22px 18px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  min-height: 30px;
+  padding: 4px 0;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: 11px;
+  color: var(--text-main);
+}
+
+.classifier-row-model {
+  grid-template-columns: 22px 18px minmax(0, 1fr) 74px auto;
+}
+
+.classifier-row input {
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  accent-color: #111827;
+}
+
+.classifier-section-heading {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.classifier-color-mode-btn {
+  border: 1px solid var(--color-accent-lighthov);
+  border-radius: 999px;
+  background: var(--color-accent-lighter);
+  color: var(--color-accent);
+  cursor: pointer;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1;
+  padding: 4px 8px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.classifier-color-mode-btn:hover,
+.classifier-color-mode-btn.active {
+  background: var(--color-accent-light);
+}
+
+.classifier-color-mode-btn.active {
+  border-color: var(--color-accent);
+}
+
+.classifier-color-spacer {
+  width: 18px;
+  height: 18px;
+}
+
+.classifier-color-picker {
+  position: relative;
+  width: 18px;
+  height: 18px;
+}
+
+.classifier-color-trigger,
+.classifier-color-option {
+  --classifier-color: transparent;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  border: 1.5px solid #ffffff;
+  background: var(--classifier-color);
+  box-shadow: 0 0 0 1px var(--border-mid);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.classifier-color-trigger:hover,
+.classifier-color-option:hover {
+  box-shadow: 0 0 0 2px var(--color-accent-lighthov);
+}
+
+.classifier-color-trigger.is-original,
+.classifier-color-option.is-original {
+  background: linear-gradient(135deg, #ffffff 0 44%, #94a3b8 45% 55%, #ffffff 56% 100%);
+}
+
+.classifier-color-option.selected {
+  box-shadow: 0 0 0 2px #111827;
+}
+
+.classifier-color-palette {
+  position: absolute;
+  top: 22px;
+  left: 0;
+  z-index: 60;
+  display: grid;
+  grid-template-columns: repeat(4, 18px);
+  gap: 8px;
+  padding: 8px;
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18);
+}
+
+.classifier-model-tag-select {
+  width: 74px;
+  height: 22px;
+  min-width: 0;
+  border: 1px solid var(--border-light);
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--text-main);
+  cursor: pointer;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 18px 2px 8px;
+}
+
+.classifier-model-tag-select:hover,
+.classifier-model-tag-select:focus {
+  border-color: var(--color-accent-lighthov);
+  color: var(--color-accent);
+  outline: none;
+}
+
+.classifier-model-tag-hint {
+  display: none;
+}
+
+.classifier-row-all {
+  margin-bottom: 6px;
+  border-bottom-color: var(--border-light);
+  font-weight: 800;
+}
+
+.classifier-row-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.classifier-row-count {
+  color: var(--text-muted);
+  font-weight: 700;
+  font-size: 10px;
+}
+
+.filter-prop {
+  margin-bottom: 4px;
+}
+
+.filter-prop-header {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.filter-prop-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+  padding: 6px 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-main);
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 800;
+  text-align: left;
+}
+
+.filter-prop-toggle:hover {
+  color: var(--color-accent);
+}
+
+.filter-prop-toggle i {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+
+.filter-prop-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.filter-prop-act {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  flex: none;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-main);
+  opacity: 0.55;
+  cursor: pointer;
+}
+
+.filter-prop-act:hover {
+  opacity: 1;
+  background: var(--border-light);
+}
+
+.filter-prop-act.active {
+  opacity: 1;
+  color: var(--color-accent);
+}
+
+.filter-prop-act i {
+  width: 14px;
+  height: 14px;
+}
+
+.filter-prop-values {
+  padding-left: 10px;
+}
+
+.filter-load-more {
+  display: block;
+  width: calc(100% - 10px);
+  margin: 4px 0 6px;
+  padding: 5px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-accent);
+  background: var(--color-accent-lighter);
+  border: 1px dashed var(--color-accent-lighthov);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.filter-load-more:hover {
+  background: var(--color-accent-light);
+  color: var(--color-accent-hover);
+}
+
+.filter-prop-header:hover {
+  color: var(--color-accent);
+}
+
+.classifier-status {
+  padding: 8px 12px;
+  border-top: 1px solid var(--border-light);
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--bg-subtle);
+}
+
+#prop-popup-content .prop-section {
+  margin-bottom: 12px;
+}
+
+#prop-popup-content .prop-section-title {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-accent);
+  font-weight: 700;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--border-light);
+  margin-bottom: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+#prop-popup-content .prop-section-title::before {
+  content: '\25BE';
+  font-size: 9px;
+  transition: transform 0.15s;
+}
+
+#prop-popup-content .prop-section.collapsed .prop-section-title::before {
+  transform: rotate(-90deg);
+}
+
+#prop-popup-content .prop-section.collapsed .prop-section-body {
+  display: none;
+}
+
+#prop-popup-content .prop-row {
+  display: grid;
+  grid-template-columns: 40% 60%;
+  gap: 8px;
+  padding: 3px 0;
+  font-size: 11px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+#prop-popup-content .prop-row .prop-key {
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#prop-popup-content .prop-row .prop-val {
+  color: var(--text-main);
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#prop-popup-content .prop-row .prop-val-empty {
+  color: var(--text-muted);
+  font-style: italic;
+  font-weight: 400;
+}
+
+#prop-popup-content .prop-meta {
+  background: var(--bg-subtle);
+  padding: 10px 12px;
+  border-radius: 6px;
+  margin-bottom: 12px;
+}
+
+#prop-popup-content .prop-meta-class {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-accent);
+  margin-bottom: 6px;
+}
+
+#prop-popup-content .prop-meta-name {
+  font-size: 12px;
+  color: var(--text-main);
+  margin-bottom: 4px;
+}
+
+#prop-popup-content .prop-meta-guid {
+  font-size: 10px;
+  font-family: ui-monospace, monospace;
+  color: var(--text-muted);
+  word-break: break-all;
+}
+
+.v3d-spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--border-light);
+  border-top-color: var(--color-accent);
+  border-radius: 50%;
+  animation: v3d-spin 0.8s linear infinite;
+}
+
+@keyframes v3d-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ============================================================ */
+/* STRUCTURE INSPECTOR — tree + property panel                  */
+/* ============================================================ */
+#tree-inspector-section {
+  background: #ffffff;
+}
+
+.tree-pane {
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  user-select: none;
+  color: var(--text-main);
+}
+
+.tree-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 6px;
+  white-space: nowrap;
+  border-radius: 4px;
+  line-height: 1.4;
+  transition: background-color 0.12s ease;
+}
+
+.tree-row:hover {
+  background-color: var(--bg-subtle);
+}
+
+.tree-row.selected {
+  background-color: var(--color-accent-light);
+  color: var(--color-accent);
+}
+
+.tree-row.selected .tree-type {
+  background: #ffffff;
+  border-color: var(--color-accent-lighthov);
+  color: var(--color-accent);
+}
+
+.tree-toggle {
+  width: 12px;
+  height: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #94a3b8;
+  font-size: 9px;
+  flex-shrink: 0;
+  transition: transform 0.15s ease, color 0.12s ease;
+}
+
+.tree-toggle.has-children:hover {
+  color: var(--color-accent);
+}
+
+.tree-toggle.expanded {
+  transform: rotate(90deg);
+}
+
+.tree-toggle.empty {
+  visibility: hidden;
+}
+
+.tree-type {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 9.5px;
+  color: var(--text-muted);
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  padding: 1px 5px;
+  border-radius: 3px;
+  flex-shrink: 0;
+  letter-spacing: 0.02em;
+}
+
+.tree-name {
+  color: inherit;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tree-group-name {
+  font-weight: 600;
+}
+
+/* Count badge shown on grouped-mode headers (Type / IFC Class / Materials). */
+.tree-type.tree-count {
+  background: var(--color-accent-light, #eff6ff);
+  border-color: var(--color-accent-lighthov, #bfdbfe);
+  color: var(--color-accent, #2563eb);
+  font-weight: 600;
+}
+
+/* Structure-inspector mode selector */
+.tree-mode-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border-light);
+  background: var(--bg-subtle);
+}
+
+.tree-mode-bar .tree-mode-btn {
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #64748b;
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color 0.12s, border-color 0.12s, background 0.12s;
+}
+
+.tree-mode-bar .tree-mode-btn:hover {
+  color: #334155;
+  border-color: #94a3b8;
+}
+
+.tree-mode-bar .tree-mode-btn.active {
+  color: #ffffff;
+  background: var(--color-accent, #2563eb);
+  border-color: var(--color-accent, #2563eb);
+}
+
+.tree-children {
+  display: none;
+}
+
+.tree-children.open {
+  display: block;
+}
+
+/* Property inspector — card-style layout */
+#tree-prop-content .prop-meta {
+  background: #ffffff;
+  border-radius: 0;
+  padding: 0 0 18px 0;
+  margin: 0 0 20px 0;
+  border-bottom: 1px solid var(--border-light);
+}
+
+#tree-prop-content .prop-meta-class {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-accent);
+  margin-bottom: 6px;
+}
+
+#tree-prop-content .prop-meta-name {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 6px;
+  line-height: 1.2;
+}
+
+#tree-prop-content .prop-meta-guid {
+  font-size: 11px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--text-muted);
+  word-break: break-all;
+}
+
+#tree-prop-content .prop-section {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-light);
+  border-radius: 3px;
+  margin-bottom: 14px;
+  overflow: hidden;
+}
+
+#tree-prop-content .prop-section-title {
+  background: #e2e8f0;
+  color: var(--text-main);
+  padding: 8px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  border-bottom: 1px solid #cbd5e1;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+#tree-prop-content .prop-section-title::before {
+  content: '▾';
+  font-size: 10px;
+  color: #475569;
+  transition: transform 0.15s;
+}
+
+#tree-prop-content .prop-section.collapsed .prop-section-title::before {
+  transform: rotate(-90deg);
+}
+
+#tree-prop-content .prop-section-body {
+  background: #ffffff;
+  padding: 4px 14px 10px 14px;
+}
+
+#tree-prop-content .prop-section.collapsed .prop-section-body {
+  display: none;
+}
+
+#tree-prop-content .prop-row {
+  display: grid;
+  grid-template-columns: 40% 60%;
+  gap: 12px;
+  padding: 6px 0;
+  font-size: 12px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+#tree-prop-content .prop-row:last-child {
+  border-bottom: none;
+}
+
+#tree-prop-content .prop-row .prop-key {
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#tree-prop-content .prop-row .prop-val {
+  color: var(--text-main);
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#tree-prop-content .prop-row .prop-val-empty {
+  color: var(--text-muted);
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* Navigation & Help block inside the Settings panel */
+.settings-section-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  padding: 10px 16px 6px;
+  margin-top: 0px;
+  border-top: 0px solid #b4c1d4;
+  background-color: #f1f5f9;
+}
+
+/* First section title inside a tab body — no top divider needed since the
+   tab bar already provides a clear visual separation. */
+.settings-section-title--first {
+  border-top: none;
+  margin-top: 0;
+  padding-top: 10px;
+}
+
+.settings-help-list {
+  list-style: none;
+  margin: 0;
+  padding: 4px 16px 8px;
+}
+
+.settings-help-row {
+  display: grid;
+  grid-template-columns: 20px 132px 1fr;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 0;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.settings-help-row i {
+  width: 12px;
+  height: 12px;
+  color: var(--text-main);
+}
+
+.settings-help-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.settings-help-key {
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.settings-help-reset {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: calc(100% - 32px);
+  margin: 4px 16px 12px;
+  padding: 9px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-main);
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.settings-help-reset:hover {
+  background: #eef2ff;
+  border-color: #bfdbfe;
+}
+
+.settings-help-reset i {
+  width: 16px;
+  height: 16px;
+}
+
+.dxf-class-row-cut {
+  background: rgba(0, 0, 0, 0.03);
+}
+
+.dxf-class-name-cut {
+  padding-left: 12px;
+  color: #666;
+  font-size: 0.92em;
+}
+
+.dxf-token-btn {
+  border: 1px solid #ccc;
+  background: #fafafa;
+  border-radius: 3px;
+}
+
+.dxf-token-btn:hover {
+  background: #eef;
+  border-color: #99c;
+}
+
+.dxf-progress-row [data-icon] .lucide-loader-circle {
+  animation: dxf-spin 1.2s linear infinite;
+}
+
+@keyframes dxf-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ============================================================ */
+/* VIEWER CONTEXT MENU                                          */
+/* ============================================================ */
+.viewer-context-menu {
+  position: fixed;
+  z-index: 1000;
+  min-width: 190px;
+  padding: 0px;
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  border-radius: 4px;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.18);
+  color: var(--text-main);
+  font-size: 12px;
+  font-weight: 600;
+  user-select: none;
+}
+
+.viewer-context-menu.closed {
+  display: none;
+}
+
+.viewer-context-menu button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 32px;
+  padding: 7px 10px;
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text-main);
+  text-align: left;
+}
+
+.viewer-context-menu button:hover:not(:disabled),
+.viewer-context-menu button:focus-visible:not(:disabled) {
+  background: var(--color-accent-lighter);
+  color: var(--color-accent);
+  outline: none;
+}
+
+.viewer-context-menu button:disabled {
+  color: #cbd5e1;
+  cursor: not-allowed;
+}
+
+.viewer-context-menu-separator {
+  height: 1px;
+  margin: 5px 4px;
+  background: var(--border-light);
+}
+
+/* ---------- structure-tree search ---------- */
+.tree-search-hide {
+  display: none !important;
+}
+
+.tree-row.tree-match .tree-name {
+  background: #fef08a;
+  border-radius: 2px;
+  padding: 0 2px;
+}
+
+
+/* Model Coordination + Issue Management + Model Relationships:
+   larger base type */
+#clashSection,
+#issuesSection,
+#relSection,
+#quality-report-section {
+  zoom: 1.15;
+}
+
+
+/* Clash navigator: a LEFT-docked panel (mirror of .properties-popup) so it
+   coexists with the right-side Properties/BCF panel during clash review. */
+.clash-nav-popup {
+  position: fixed;
+  top: 48px;
+  /* clears the fixed top bar (body pt-12) */
+  bottom: 0;
+  left: var(--app-sidebar-w, 72px);
+  /* clears the nav rail; follows expand */
+  width: 380px;
+  min-width: 260px;
+  max-width: 80%;
+  background: white;
+  border-right: 1px solid var(--border-light);
+  box-shadow: 4px 0 20px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  z-index: 60;
+  /* above content, below the sidebar (z-80) */
+  transition: transform 0.25s ease, left 0.3s ease;
+}
+
+.clash-nav-popup.closed {
+  transform: translateX(calc(-100% - var(--app-sidebar-w, 72px)));
+}
+
+/* Settings re-housed as a left dock: dock geometry from .clash-nav-popup,
+   a little wider for the swatch rows */
+#settings-popup.clash-nav-popup,
+#coo-pos-dock.clash-nav-popup {
+  width: 380px;
+}
+
+/* Settings range sliders (sun direction / time): thin track, blue accent */
+.settings-range input[type="range"] {
+  accent-color: #2563eb;
+  height: 1px;
+  cursor: pointer;
+}
+
+
+/* Loaded-models panel: centered modal, same geometry as .settings-popup */
+.coo-models-popup {
+  position: fixed;
+  top: 72px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 460px;
+  min-width: 320px;
+  max-width: 92%;
+  max-height: calc(100% - 144px);
+  background: white;
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 120;
+}
+
+.coo-models-popup.closed {
+  display: none;
+}

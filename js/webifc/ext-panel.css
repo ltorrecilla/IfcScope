@@ -1,0 +1,311 @@
+/* ============================================================
+   ext-panel.css, external overlay grid column tints
+   (reuses qcp-audit.css for shared Tabulator/selection styles)
+   ============================================================ */
+.ext-col-key {}
+
+/* read-only model columns: protected = italic only, row zebra shows through */
+.ext-col-model {
+  color: #000000;
+  font-style: italic;
+}
+
+.ext-col-ext {
+  background: transparent;
+}
+
+/* discipline selected in the "Write in" selector - editable */
+.ext-col-writable {
+  background: rgba(254, 240, 138, 0.35);
+}
+
+/* other disciplines - locked while writing: italic only */
+.ext-col-locked {
+  color: #000000;
+  font-style: italic;
+  cursor: not-allowed;
+}
+
+/* ============================================================
+   Grid: VERBATIM mirror of qcp-audit.css's #tabulator-grid theme,
+   rescoped to #externalSection so both tables look identical.
+   Order and values match qcp-audit.css - keep in sync with it.
+   ============================================================ */
+#externalSection .tabulator {
+  border: none;
+  background: transparent;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  height: 100%;
+}
+
+#externalSection .tabulator .tabulator-header {
+  background: #f1f5f9;
+  border-bottom: 1px solid #cbd5e1;
+  color: #475569;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .025em;
+}
+
+#externalSection .tabulator .tabulator-header .tabulator-col {
+  background: transparent;
+  border-right: 1px solid #cbd5e1;
+}
+
+#externalSection .tabulator .tabulator-header .tabulator-col:hover {
+  background: #eef2ff !important;
+}
+
+#externalSection .tabulator .tabulator-header .tabulator-col .tabulator-col-content {
+  padding: 0 6px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+}
+
+/* group header rows (Discipline / Group) stay compact */
+
+/* two-line leaf headers: property on top, its pset below in small gray */
+#externalSection .ext-hf-sub {
+  display: block;
+  font-size: 9px;
+  font-weight: 400;
+  color: #94a3b8;
+  line-height: 1.1;
+}
+
+#externalSection .tabulator .tabulator-header .tabulator-col.tabulator-col-group .tabulator-col-content {
+  height: auto;
+  min-height: 22px;
+}
+
+#externalSection .tabulator .tabulator-col .tabulator-col-sorter {
+  display: none;
+}
+
+/* Frozen (sticky) columns */
+#externalSection .tabulator .tabulator-frozen {
+  z-index: 10;
+}
+
+/* frozen HEADER cells need an opaque background too - scrolling column
+   headers were visible through the pinned # / key header cells */
+#externalSection .tabulator .tabulator-header .tabulator-col.tabulator-frozen {
+  background: #f1f5f9 !important;
+}
+
+#externalSection .tabulator .tabulator-header .tabulator-col.tabulator-frozen:hover {
+  background: #eef2ff !important;
+}
+
+#externalSection .tabulator .tabulator-frozen.tabulator-frozen-left {
+  border-right: none;
+}
+
+/* Rows + cells */
+#externalSection .tabulator .tabulator-tableholder {
+  background: #f8fafc;
+  overflow-x: auto !important;
+  overflow-y: auto !important;
+}
+
+#externalSection .tabulator-row {
+  border-bottom: none;
+  background: #ffffff;
+}
+
+#externalSection .tabulator-row.tabulator-row-even {
+  background: #fafafa;
+}
+
+#externalSection .tabulator-row:hover {
+  background: #f8fafc !important;
+}
+
+#externalSection .tabulator-row .tabulator-cell {
+  border-right: none;
+  padding: 0px 0px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  color: #000000;
+}
+
+/* frozen columns need OPAQUE backgrounds (zebra sits on the row) */
+#externalSection .tabulator-row .tabulator-cell.tabulator-frozen {
+  background: #ffffff;
+}
+
+#externalSection .tabulator-row.tabulator-row-even .tabulator-cell.tabulator-frozen {
+  background: #fafafa;
+}
+
+#externalSection .tabulator-row:hover .tabulator-cell.tabulator-frozen {
+  background: #f8fafc;
+}
+
+/* Editing cell (matches qcp) */
+#externalSection .tabulator-cell.tabulator-editing input {
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  color: #1e293b;
+  background: #fff;
+  border: none;
+  outline: 1px solid #2563eb;
+  padding: 0px 0px;
+  width: 100%;
+  height: 100%;
+}
+
+/* Hide unused footer */
+#externalSection .tabulator-footer {
+  display: none !important;
+}
+
+/* orphaned rows: element no longer exists in the model (purgeable).
+   Placed BEFORE the selected rule so clicking an orphan still shows
+   the selection colour. */
+#externalSection .tabulator-row.ext-row-orphan .tabulator-cell {
+  background-color: #fee2e2 !important;
+  color: #991b1b;
+}
+
+/* selected table row (table <-> 3D sync) */
+#externalSection .tabulator-row.qcp-row-selected {
+  box-shadow: inset 4px 0 0 #2563eb;
+}
+
+#externalSection .tabulator-row.qcp-row-selected .tabulator-cell {
+  background-color: #eef2ff !important;
+}
+
+/* fill-drag preview */
+#externalSection .tabulator-row.qcp-fill-preview .tabulator-cell {
+  background-color: #eef2ff !important;
+}
+
+/* Excel-style per-column header filter (qcp rules are scoped to
+   #tabulator-grid, so they never reached this grid - mirror them) */
+#externalSection .qcp-hf-head {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+}
+
+#externalSection .qcp-hf-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  line-height: 1.2;
+}
+
+#externalSection .qcp-hf-icon {
+  flex: 0 0 auto;
+  color: #94a3b8;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+  border-radius: 3px;
+}
+
+#externalSection .qcp-hf-icon:hover {
+  color: #475569;
+  background: #e2e8f0;
+}
+
+#externalSection .qcp-hf-icon.qcp-hf-active {
+  color: #2563eb;
+  background: #eef2ff;
+}
+
+/* ---------- system columns: same treatment as qcp's # / Global ID ---------- */
+#externalSection .tabulator-cell.ext-col-rownum {
+  font-family: monospace;
+  font-size: 11px;
+  color: #475569;
+  text-align: center;
+}
+
+#externalSection .tabulator-cell.ext-col-key {
+  font-family: monospace;
+  font-size: 11px;
+  color: #475569;
+}
+
+/* external dock top strip (toolbar pinned above the 3D viewer) */
+#ext-dock-top {
+  background: #fff;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+/* ---------- selection checkbox column ---------- */
+/* absolute-center the input: Tabulator sets inline heights on cells, so
+   flex/baseline tricks drift - this stays centered no matter what */
+#externalSection .tabulator-cell.ext-col-sel {
+  position: relative;
+}
+
+#externalSection .tabulator-cell.ext-col-sel input {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+}
+
+#externalSection .tabulator-cell.ext-col-sel input,
+#externalSection .tabulator-header .tabulator-col[tabulator-field="_sel"] input {
+  accent-color: #2563eb;
+  cursor: pointer;
+}
+
+#externalSection .tabulator-header .tabulator-col[tabulator-field="_sel"] input {
+  margin: 0;
+}
+
+/* formula columns: amber fill on the header label, matching the Excel
+   export marking (no fx text) */
+#externalSection .ext-hf-formula {
+  background: #fde68a;
+  color: #78350f;
+  border-radius: 2px;
+  padding: 0 3px;
+}
+
+/* ---------- 3D viewer: docked External Data panel + resizer ----------
+   Mirror of the qcp explorer dock (#editorSection.qcp-dock). The resize
+   handle markup and pointer wiring already exist in IFC_Audit.html; these
+   rules give the docked section its height variable and make the handle
+   visible/grabbable. */
+#externalSection.ext-dock {
+  flex: 0 0 var(--ext-dock-h, 42vh) !important;
+  height: var(--ext-dock-h, 42vh) !important;
+  min-height: 160px;
+  max-height: 85vh;
+  border-top: 2px solid #cbd5e1;
+}
+
+#ext-dock-resizer {
+  display: none;
+}
+
+#externalSection.ext-dock #ext-dock-resizer {
+  display: block;
+  position: absolute;
+  top: -3px;
+  left: 0;
+  right: 0;
+  height: 8px;
+  cursor: ns-resize;
+  z-index: 80;
+  background: transparent;
+}
+
+#externalSection.ext-dock #ext-dock-resizer:hover {
+  background: rgba(79, 70, 229, 0.25);
+}

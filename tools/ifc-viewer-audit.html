@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html lang="en" class="ifc-viewer-app">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="author" content="Luis Torrecilla">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IFCScope | liteAECO</title>
+
+  <!-- Primary Meta Tags -->
+  <meta name="description"
+    content="Free client-side tool to explore IFC files and create BIM Coordination models. No uploads, private, fast, and built for AEC project teams.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://liteaeco.com/tools/ifc-viewer-audit.html">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://liteaeco.com/tools/ifc-viewer-audit.html">
+  <meta property="og:site_name" content="liteAECO">
+  <meta property="og:title" content="IFCScope | liteAECO">
+  <meta property="og:description"
+    content="Free client-side tool to explore IFC files and create BIM Coordination models. No uploads, private, fast, and built for AEC project teams.">
+  <meta property="og:image" content="https://liteaeco.com/img/og-viewer.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="IFCScope by liteAECO tool interface">
+  <meta property="og:locale" content="en_US">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://liteaeco.com/tools/ifc-viewer-audit.html">
+  <meta name="twitter:title" content="IFCScope | liteAECO">
+  <meta name="twitter:description"
+    content="Free client-side tool to explore IFC files and create BIM Coordination models. No uploads, private, fast, and built for AEC project teams.">
+  <meta name="twitter:image" content="https://liteaeco.com/img/og-viewer.png">
+
+  <!-- Favicons -->
+  <link rel="icon" type="image/x-icon" href="../img/favicon.ico">
+  <link rel="icon" type="image/png" sizes="16x16" href="../img/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../img/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../img/android-chrome-192x192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="../img/android-chrome-512x512.png">
+  <meta name="theme-color" content="#ffffff">
+
+  <!-- ===== 1. THEME (first) =====
+       Shared light/dark preference. Must run before any theme-dependent style. -->
+  <script src="../js/theme.js"></script>
+
+  <!-- ===== 2. THIRD-PARTY LIBRARIES (classic scripts, globals) =====
+       Tailwind from its CDN; Lucide icons from js/vendor. common.js expects both. -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../js/vendor/lucide-1.85.0.min.js"></script>
+
+  <!-- Tabulator from its CDN: the audit table and the External Data grid (window.Tabulator) -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/tabulator/6.2.1/css/tabulator.min.css" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tabulator/6.2.1/js/tabulator.min.js"></script>
+
+  <!-- SheetJS (style-capable build) from js/vendor: formatted XLSX import and export (window.XLSX) -->
+  <script src="../js/vendor/xlsx-1.2.0.bundle.js" defer></script>
+
+  <!-- ===== 3. DICTIONARIES AND SHARED SITE SCRIPTS (classic, order matters) =====
+       SITE_ROOT: path from this page to the folder holding js/, css/ and lang/. -->
+  <script>window.SITE_ROOT = '../';</script>
+  <script src="../lang/en/global.js"></script>
+  <!-- English page dictionary, loaded statically: the fallback for every
+       key another language lacks (window.EN_PAGE, set right below) -->
+  <script src="../lang/en/ifc-viewer-audit.js"></script>
+  <script>window.EN_PAGE = Object.freeze({ ...(window.PAGE_I18N || {}) });</script>
+  <script src="../js/common.js"></script>
+  <script src="../js/project-registry.js"></script>
+  <script src="../js/liteaeco-cde.js"></script>
+  <!-- the project's people (admin/members.xlsx rules), shared with the hub: "Assigned to" suggestions -->
+  <script src="../js/liteaeco-contacts.js"></script>
+  <!-- project handoff for app windows (liteAECO.app.open), used by coo-cde.js -->
+  <script src="../js/liteaeco-cde-app.js"></script>
+  <!-- BCF topic files without the 3D engine (issues in the project folder, M4);
+       index-0.8.3.js is fflate, the ZIP library it needs -->
+  <script src="../js/vendor/index-0.8.3.js"></script>
+  <script src="../js/liteaeco-bcf.js"></script>
+
+  <!-- Tailwind config: class-based dark mode and the site's accent palette -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            // Mapping the old 'accent' to the new blue palette to minimize JS changes
+            accent: { DEFAULT: '#2563eb', hover: '#1d4ed8', light: '#dbeafe', lighthov: '#bfdbfe', lighter: '#eef2ff', }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- ===== 4. STYLESHEETS (cascade order matters; keep this order) =====
+       Site-wide styles, then the shared theme tokens -->
+  <link rel="stylesheet" type="text/css" href="../css/global.css" />
+  <link rel="stylesheet" href="../css/theme.css" />
+
+  <!-- Viewer page styles (viewer, sidebar, popups) -->
+  <link rel="stylesheet" type="text/css" href="../src/style.css" />
+
+  <!-- Feature styles: audit (validation cells, dashboard, toolbar) and External Data panel -->
+  <link rel="stylesheet" type="text/css" href="../js/webifc/qcp-audit.css" />
+  <link rel="stylesheet" type="text/css" href="../js/webifc/ext-panel.css" />
+
+  <!-- Viewer theme overrides, last so they win. src/tablet-ui.css is imported by src/main.js. -->
+  <link rel="stylesheet" href="../src/viewer-theme.css" />
+
+</head>
+
+<body class="bg-white h-screen flex overflow-hidden pt-12">
+
+  <!-- ============== SIDEBAR ==============
+       One .tab-btn per section. main.js owns nav-setup, nav-tree and nav-viewer;
+       qcp-boot.js nav-quality and nav-explorer; ext-boot.js nav-external;
+       coo-boot.js nav-issues, nav-clash and nav-rel. -->
+  <aside id="app-sidebar"
+    class="z-[80] w-[72px] bg-white border-r border-white shadow-lg flex-shrink-0 transition-all duration-300 ease-in-out overflow-hidden flex flex-col h-full relative">
+
+    <div class="h-16 flex items-center px-6 border-b border-slate-200 shrink-0 w-64">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" class="lucide text-blue-600 w-6 h-6 shrink-0"
+        xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="m20 6.27-3.5-2-3.5-2a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l3.5 2" />
+        <g>
+          <path d="m14.51 14.197 8.99-8.99v18.016m-18-18 18.01 18.018m-18-18.07v4.437l-.01 4.624 8.982 8.991 9.027.018"
+            style="stroke-width:3.125" transform="matrix(.64 0 0 .64 6.338 6.554)" />
+        </g>
+      </svg>
+      <h1 data-i18n="navIfcViewerAudit"
+        class="text-lg font-bold text-slate-900 ml-4 whitespace-nowrap opacity-0 transition-opacity duration-300 sidebar-text">
+        IFCScope
+      </h1>
+    </div>
+
+    <nav class="p-3 space-y-2 flex-1 w-64 shrink-0 overflow-y-auto overflow-x-hidden">
+      <button id="nav-setup" class="tab-btn active group">
+        <i data-lucide="file-input" class="tab-icon w-5 h-5 shrink-0 group-hover:text-slate-800 transition-colors"></i>
+        <span data-i18n="loadMaster"
+          class="whitespace-nowrap opacity-0 transition-opacity duration-300 sidebar-text">Load Model</span>
+      </button>
+
+      <button data-i18n-title="navLoadAnIfcFile" id="nav-quality" type="button" class="tab-btn group" disabled
+        title="Load an IFC file first">
+        <i data-lucide="clipboard-list"
+          class="tab-icon w-5 h-5 shrink-0 group-hover:text-slate-800 transition-colors"></i>
+        <span data-i18n="navQualitytext"
+          class="whitespace-nowrap opacity-0 transition-opacity duration-300 sidebar-text">Quality Report</span>
+      </button>
+
+      <button data-i18n-title="navLoadAnIfcFile" id="nav-explorer" type="button" class="tab-btn group" disabled
+        title="Load an IFC file first">
+        <i data-lucide="table-properties"
+          class="tab-icon w-5 h-5 shrink-0 group-hover:text-slate-800 transition-colors"></i>
+        <span data-i18n="navAttributesExplorer"
+          class="whitespace-nowrap opacity-0 transition-opacity duration-300 sidebar-text">Attributes
+          Explorer</span>
+      </button>
+
+      <button data-i18n-title="navLoadAnIfcFile" id="nav-external" type="button" class="tab-btn group" disabled
+        title="Load an IFC file first">
+        <i data-lucide="database" class="tab-icon w-5 h-5 shrink-0 group-hover:text-slate-800 transition-colors"></i>
+        <span data-i18n="navExternalData"
+          class="whitespace-nowrap opacity-0 transition-opacity duration-300 sidebar-text">External
+          Data</span>
+      </button>
+
+      <button data-i18n-title="navLoadAnIfcFile" id="nav-tree" class="tab-btn group" disabled
+        title="Load an IFC file first">
+        <i data-lucide="folder-tree" class="tab-icon w-5 h-5 shrink-0 group-hover:text-slate-800 transition-colors"></i>
+        <span data-i18n="navStructureInspector"
+          class="whitespace-nowrap opacity-0 transition-opacity duration-300 sidebar-text">Structure
+          Inspector</span>
+      </button>
+
+      <button data-i18n-title="navLoadAnIfcFile" id="nav-viewer" type="button" class="tab-btn group" disabled
+        title="Load an IFC file first">
+        <i data-lucide="box" class="tab-icon w-5 h-5 shrink-0 group-hover:text-slate-800 transition-colors"></i>
+        <span data-i18n="nav3dViewer"
+          class="whitespace-nowrap opacity-0 transition-opacity duration-300 sidebar-text">3D Viewer</span>
+      </button>
+
+      <button data-i18n-title="navLoadAnIfcFile" id="nav-clash" type="button" class="tab-btn group" disabled
+        title="Load an IFC file first">
+        <i data-lucide="squares-exclude"
+          class="tab-icon w-5 h-5 shrink-0 group-hover:text-slate-800 transition-colors"></i>
+        <span data-i18n="navModelCoordination"
+          class="whitespace-nowrap opacity-0 transition-opacity duration-300 sidebar-text">Model
+          Coordination</span>
+      </button>
+
+      <button data-i18n-title="navLoadAnIfcFile" id="nav-rel" type="button" class="tab-btn group" disabled
+        title="Load an IFC file first">
+        <i data-lucide="waypoints" class="tab-icon w-5 h-5 shrink-0 group-hover:text-slate-800 transition-colors"></i>
+        <span data-i18n="navModelRelationships"
+          class="whitespace-nowrap opacity-0 transition-opacity duration-300 sidebar-text">Model
+          Relationships</span>
+      </button>
+
+      <button data-i18n-title="navLoadAnIfcFile" id="nav-issues" type="button" class="tab-btn group" disabled
+        title="Load an IFC file first">
+        <i data-lucide="message-square-warning"
+          class="tab-icon w-5 h-5 shrink-0 group-hover:text-slate-800 transition-colors"></i>
+        <span data-i18n="navIssueManagement"
+          class="whitespace-nowrap opacity-0 transition-opacity duration-300 sidebar-text">Issue
+          Management</span>
+      </button>
+
+
+
+
+    </nav>
+
+    <div class="mt-auto border-t border-slate-200 flex flex-col justify-end shrink-0 w-full">
+      <button id="tablet-mode-toggle" class="tab-btn group" type="button" aria-pressed="false" aria-label="Tablet mode"
+        title="Tablet mode">
+        <i data-lucide="tablet-smartphone"
+          class="tab-icon w-5 h-5 shrink-0 group-hover:text-slate-800 transition-colors" aria-hidden="true"></i>
+        <span class="tablet-mode-label sidebar-text whitespace-nowrap opacity-0 transition-opacity duration-300">Tablet
+          mode</span>
+      </button>
+      <button id="sidebar-toggle"
+        class="w-full h-12 bg-gray-50 hover:bg-gray-100 transition-colors focus:outline-none flex items-center justify-center">
+        <span id="sidebar-toggle-icon-wrapper" class="shrink-0 transition-transform duration-300">
+          <i data-lucide="chevron-right" class="w-5 h-5"></i>
+        </span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ============== MAIN COLUMN ==============
+       #main-content-wrapper and #app-container carry the layout classes that
+       main.js and js/webifc/viewer-layout.js switch (standard vs full-width). -->
+  <div class="flex-1 flex flex-col min-w-0 overflow-y-auto h-full relative">
+
+    <main id="main-content-wrapper"
+      class="flex-1 flex flex-col items-center justify-start pt-12 p-4 md:p-6 w-full min-h-0">
+
+      <div id="app-container" class="w-full max-w-7xl flex flex-col gap-0 flex-1 min-h-0">
+
+        <!-- ============== ATTRIBUTES EXPLORER TOOLBAR ==============
+             Shown with the explorer, also when it is docked under the 3D viewer.
+             Wired by js/webifc/qcp-boot.js. -->
+        <div id="compact-toolbar" data-viewer-theme data-viewer-data-theme
+          class="hidden flex-col gap-2 bg-white border-b border-slate-200 shadow-sm sticky top-0 z-[70] p-2 m-0 w-full xl:px-4 shrink-0">
+          <div class="flex flex-nowrap items-center gap-2 w-full">
+            <div class="flex items-center gap-2 text-slate-800 mx-1 w-[220px] shrink-0">
+              <i data-lucide="box" class="w-4 h-4 text-slate-500 shrink-0"></i>
+              <button data-i18n-title="tbModelScopeChooseWhich" id="qcp-models-btn"
+                title="Model scope: choose which loaded models feed this table"
+                class="flex-1 min-w-0 flex items-center justify-between gap-1 bg-white border border-slate-300 text-slate-800 text-xs rounded focus:border-accent focus:ring-1 focus:ring-accent p-1 outline-none shadow-sm">
+                <span data-i18n-soft="tbNoModel" id="qcp-models-label" class="truncate">No model</span>
+                <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
+              </button>
+            </div>
+            <div class="h-4 w-px bg-slate-300 mx-1 shrink-0"></div>
+            <label data-i18n="tbIfcClass" class="block text-xs font-semibold text-slate-500 shrink-0">IFC Class</label>
+            <select id="tbClassSelect"
+              class="flex-1 min-w-[80px] bg-white border border-slate-300 text-slate-800 text-xs rounded focus:border-accent focus:ring-1 focus:ring-accent block p-1 outline-none shadow-sm truncate"></select>
+            <label data-i18n="tbIfcPset" class="block text-xs font-semibold text-slate-500 shrink-0 ml-1">IFC
+              Pset</label>
+            <div class="relative flex-1 min-w-[120px]" id="tbPsetWrapper">
+              <button id="tbPsetBtn"
+                class="w-full flex items-center justify-between bg-white border border-slate-300 text-slate-800 text-xs rounded focus:border-accent focus:ring-1 focus:ring-accent p-1 outline-none shadow-sm transition-colors text-left">
+                <span data-i18n-soft="tbAllPsets" id="tbPsetBtnText" class="truncate font-medium">All Psets</span>
+                <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-500 shrink-0 ml-1"></i>
+              </button>
+              <div id="tbPsetMenu"
+                class="st_tbPsetMenu hidden absolute left-0 right-0 top-full mt-1 bg-white border border-slate-200 shadow-lg max-h-56 overflow-y-auto flex flex-col p-1 text-[11px] rounded scrollbar-thin z-[80]">
+              </div>
+            </div>
+            <div class="h-4 w-px bg-slate-300 mx-1 shrink-0"></div>
+            <button data-i18n-title="tbClearFiltersAndSearch" id="btnClearFilters" disabled
+              class="flex items-center justify-center p-1 px-2 bg-white border border-slate-300 hover:bg-slate-100 disabled:opacity-50 disabled:cursor-not-allowed text-slate-700 text-xs rounded transition-colors shadow-sm ml-1"
+              title="Clear filters and search">
+              <i data-lucide="filter-x" class="w-4 h-4 text-slate-500"></i>
+            </button>
+            <div class="relative flex-1 min-w-[150px]" id="toolbar-search-container">
+              <div id="element-search-container" class="relative w-full">
+                <i data-lucide="search" class="w-3.5 h-3.5 absolute left-2.5 top-1.5 text-slate-400"></i>
+                <input data-i18n-placeholder="tbSearchData" type="text" id="global-search"
+                  class="w-full h-[26px] pl-7 pr-2 py-1.5 text-xs bg-white text-slate-800 border border-slate-300 rounded focus:border-accent focus:ring-1 focus:ring-accent outline-none placeholder-slate-400 shadow-sm"
+                  placeholder="Search data...">
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 pt-1 pb-1 w-full">
+            <button data-i18n-title="tbUndoCtrlZ" id="btnUndo" disabled
+              class="flex items-center justify-center px-2 py-1.5 bg-white border border-slate-300 hover:bg-slate-100 disabled:opacity-50 disabled:cursor-not-allowed text-slate-700 text-xs rounded transition-colors"
+              title="Undo (Ctrl+Z)"><i data-lucide="undo-2" class="w-4 h-4"></i></button>
+            <button data-i18n-title="tbRedoCtrlY" id="btnRedo" disabled
+              class="flex items-center justify-center px-2 py-1.5 bg-white border border-slate-300 hover:bg-slate-100 disabled:opacity-50 disabled:cursor-not-allowed text-slate-700 text-xs rounded transition-colors"
+              title="Redo (Ctrl+Y)"><i data-lucide="redo-2" class="w-4 h-4"></i></button>
+            <div class="h-4 w-px bg-slate-300 mx-1"></div>
+            <div class="relative">
+              <button data-i18n-title="tbExportCurrentTable" id="btnExportMenu" disabled
+                class="flex items-center justify-center p-1.5 px-3 py-1.5 bg-white border border-slate-300 hover:bg-slate-100 disabled:opacity-50 disabled:cursor-not-allowed text-slate-700 text-xs rounded transition-colors font-medium"
+                title="Export Current Table">
+                <i data-lucide="file-output" class="w-4 h-4 mr-1.5"></i> <span data-i18n="tbExport">Export</span> <i
+                  data-lucide="chevron-down" class="w-3.5 h-3.5 ml-1.5 mt-0.5 text-slate-500"></i>
+              </button>
+              <div id="exportMenuOptions"
+                class="hidden absolute left-0 top-full mt-1 w-44 bg-white border border-slate-200 shadow-lg z-50 flex flex-col">
+                <button data-i18n="tbExportAsXlsx"
+                  class="export-format-btn text-left px-4 py-2 text-xs text-slate-700 hover:bg-slate-50 hover:text-accent font-medium transition-colors border-b border-slate-100"
+                  data-format="xlsx">Export as .XLSX</button>
+                <button data-i18n="tbReducedCsv"
+                  class="export-format-btn text-left px-4 py-2 text-xs text-slate-700 hover:bg-slate-50 hover:text-accent font-medium transition-colors"
+                  data-format="csv">Reduced .CSV</button>
+                <button data-i18n="tbExportAsOds"
+                  class="export-format-btn text-left px-4 py-2 text-xs text-slate-700 hover:bg-slate-50 hover:text-accent font-medium transition-colors border-b border-slate-100"
+                  data-format="ods">Export as .ODS</button>
+              </div>
+            </div>
+            <div class="h-4 w-px bg-slate-300 mx-1"></div>
+            <button onclick="document.getElementById('rulesInput').click()"
+              class="flex items-center justify-center p-1.5 px-3 bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs rounded transition-colors font-medium">
+              <i data-lucide="bookmark" class="w-4 h-4 mr-1.5 transition-colors" id="tbRulesIcon"></i>
+              <span data-i18n-soft="tbLoadRules" id="tbRulesText">Load Rules</span>
+            </button>
+            <button data-i18n-title="tbToggleIdsRules" id="btnToggleRules" disabled
+              class="flex items-center justify-center p-1.5 px-3 bg-white border border-slate-300 hover:bg-slate-100 disabled:hover:bg-white disabled:opacity-50 disabled:cursor-not-allowed text-slate-700 text-xs rounded transition-colors font-medium"
+              title="Toggle IDS Rules">
+              <span id="iconToggleRulesWrapper"><i data-lucide="bookmark"
+                  class="w-4 h-4 mr-1.5 fill-transparent"></i></span>
+              <span id="textToggleRules">IDS</span>
+            </button>
+            <button data-i18n-title="tbToggleQcheckRules" id="btnToggleQCheck" disabled
+              class="flex items-center justify-center p-1.5 px-3 bg-white border border-slate-300 hover:bg-slate-100 disabled:hover:bg-white disabled:opacity-50 disabled:cursor-not-allowed text-slate-700 text-xs rounded transition-colors font-medium"
+              title="Toggle QCheck Rules">
+              <span id="iconToggleQCheckWrapper"><i data-lucide="check-circle"
+                  class="w-4 h-4 mr-1.5 fill-transparent"></i></span>
+              <span id="textToggleQCheck">QCheck</span>
+            </button>
+            <button data-i18n-title="tbShowOnlyElementsWith" id="btnFilterIssues"
+              class="flex items-center justify-center p-1.5 px-3 bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs rounded transition-colors font-medium ml-1"
+              title="Show only elements with validation issues">
+              <span id="iconFilterIssuesWrapper"><i data-lucide="filter"
+                  class="w-4 h-4 fill-transparent text-slate-400"></i></span>
+            </button>
+            <div class="h-4 w-px bg-slate-300 mx-1"></div>
+            <div class="ml-auto flex items-center gap-2 xl:pr-0">
+              <button id="btnSaveTableIfc" disabled
+                class="flex items-center justify-center p-2 px-3 bg-slate-900 hover:bg-accent text-white text-xs rounded transition-all shadow-sm font-medium disabled:opacity-50 disabled:hover:bg-slate-900 disabled:cursor-not-allowed">
+                <i data-lucide="save" class="w-4 h-4 mr-1.5"></i> <span data-i18n="tbSaveIfc">Save IFC</span>
+              </button>
+              <button id="btnToggleEdit" disabled
+                class="flex items-center justify-center p-2 px-3 bg-white border border-slate-300 hover:bg-slate-100 disabled:opacity-50 disabled:cursor-not-allowed text-slate-700 text-xs rounded transition-all shadow-sm font-medium">
+                <span id="iconToggleEditWrapper"><i data-lucide="lock" class="w-4 h-4 mr-1.5 text-slate-400"></i></span>
+                <span data-i18n-soft="tbEdit" id="textToggleEdit">Edit</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hidden inputs shared by toolbar + dashboard -->
+        <input type="file" id="rulesInput" class="hidden" accept=".ids,.xml,.json,.xlsx,.xls,.csv,.ods" />
+
+        <!-- ============== LOAD MODEL (nav-setup) ==============
+             Owner: src/main.js. Project information + contacts block:
+             js/webifc/coo-project-panel.js. -->
+        <section id="top-intro-section" class="flex flex-col gap-6 md:px-14 pt-6 ">
+
+          <!-- Header Box -->
+          <div class="bg-white shrink-0">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4">
+              <div class="flex items-center gap-3">
+                <div
+                  class="w-10 h-10 rounded-lg bg-white border border-slate-200 shadow-sm flex items-center justify-center text-slate-900 shrink-0">
+                  <!-- app icon: the SVG is used as a MASK, so it paints in the
+                       text colour (text-slate-900) whatever colours the file has -->
+                  <span aria-hidden="true" class="block w-5 h-5 bg-current"
+                    style="-webkit-mask:url('../img/tools/liteaeco-ifc-viewer.svg') center/contain no-repeat;mask:url('../img/tools/liteaeco-ifc-viewer.svg') center/contain no-repeat;"></span>
+                </div>
+                <div>
+                  <h1 class="text-2xl font-bold text-slate-900 tracking-tight leading-tight" id="ui-title" data-i18n="navIfcViewerAudit">IFCScope
+                  </h1>
+                  <p class="text-sm font-medium text-blue-500 uppercase tracking-widest mt-0.5" id="ui-tag">Model viewer, coordination and validation</p>
+                </div>
+              </div>
+            </div>
+            <details class="text-sm text-slate-600 leading-relaxed group border-b border-slate-300 pb-4">
+              <summary
+                class="cursor-pointer list-none flex items-center gap-2 font-semibold text-slate-900 select-none [&::-webkit-details-marker]:hidden">
+                <i data-lucide="chevron-right"
+                  class="w-4 h-4 text-blue-500 transition-transform group-open:rotate-90"></i>
+                <span id="ui-desc-title">What this tool does</span>
+              </summary>
+              <div class="mt-3 space-y-3">
+                <p><span id="ui-desc-text">Locally load an IFC file and explore its 3D geometry, structure
+                    and properties. Load IDS files or Qcheck rules to verify model compliance.</span></p>
+              </div>
+            </details>
+          </div>
+
+          <!-- Step 1: Setup & Target -->
+          <div class="bg-white px-6 md:px-8 pb-6 md:pb-8 mb-2">
+            <h2 class="text-base font-bold text-slate-800 flex items-center mb-4">
+              <span
+                class="bg-slate-100 text-slate-700 w-6 h-6 rounded-md inline-flex items-center justify-center text-xs mr-2 font-bold">
+                <i data-lucide="file-code-2" class="w-3.5 h-3.5"></i>
+              </span>
+              <span id="ui-step-1">Step 1: Setup &amp; Target</span>
+            </h2>
+
+            <!-- Load mode: switches the dropzone and the right-hand panel -->
+            <div class="flex items-center justify-between mb-4">
+              <div id="drop-mode-toggle"
+                class="inline-flex rounded-lg border border-slate-200 bg-slate-100 p-0.5 text-xs font-semibold">
+                <button data-i18n="loadIfcViewer" type="button" data-mode="viewer"
+                  class="px-4 py-1.5 rounded-md bg-white text-blue-600 shadow-sm">IFC Viewer</button>
+                <button data-i18n="loadIfcCoordination" type="button" data-mode="coordination"
+                  class="px-4 py-1.5 rounded-md text-slate-500 hover:text-slate-700">IFC Coordination</button>
+              </div>
+              <span data-i18n-soft="loadSingleModelExploreAudit" id="drop-mode-desc"
+                class="text-[11px] text-slate-400">Single model. Explore, audit and
+                enrich</span>
+            </div>
+
+            <div class="bg-white p-6 rounded border border-slate-200 shadow-sm grid grid-cols-1 md:grid-cols-2 gap-6">
+
+              <!-- Drop zone -->
+              <div class="flex flex-col h-full">
+                <div id="drop-zone-ifc"
+                  class="relative flex-grow drop-zone flex flex-col items-center justify-center w-full h-full min-h-[140px] px-4 py-4 border-2 border-slate-300 border-dashed rounded-lg hover:border-blue-500 hover:bg-blue-50/30 bg-slate-50/50 cursor-pointer transition-all">
+                  <div class="flex flex-col items-center justify-center space-y-2 text-center pointer-events-none">
+                    <i data-lucide="file-input"
+                      class="w-8 h-8 text-slate-400 mb-1 group-hover:text-blue-500 transition-colors"></i>
+                    <div class="flex text-sm text-slate-600 justify-center font-medium">
+                      <button data-i18n-soft="loadLoadIfcFile" type="button"
+                        class="text-blue-600 hover:text-blue-700 pointer-events-auto cursor-pointer font-semibold"
+                        id="file-picker-btn">Load .ifc file</button>
+                      <p class="pl-1" id="ui-drop-ifc-or">or drag and drop</p>
+                    </div>
+                    <p data-i18n-soft="dropIfcEmpty"
+                      class="text-xs text-slate-500 font-medium mt-1 truncate max-w-[300px]" id="ifc-file-name">No file
+                      selected</p>
+                    <p data-i18n-soft="loadEngineReadyDragA" id="ifc-loader-status"
+                      class="text-[10px] text-emerald-600 mt-1">Engine ready, drag a file or
+                      click to browse</p>
+                  </div>
+                  <input id="fileInput" name="fileInput" type="file" accept=".ifc"
+                    onchange="window.previewIfcFileSelection && window.previewIfcFileSelection(this)"
+                    class="mt-4 block w-full max-w-[320px] cursor-pointer text-xs text-slate-600 file:mr-3 file:rounded file:border-0 file:bg-blue-600 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white hover:file:bg-blue-700" />
+                </div>
+              </div>
+
+              <!-- Right panel, coordination mode: project + queued models -->
+              <div id="coord-file-list"
+                class="hidden flex-col h-full bg-white p-4 rounded border border-slate-200/60 shadow-sm">
+                <div class="flex items-center gap-2 mb-3 border-b border-slate-200/60 pb-2">
+                  <span data-i18n="loadModels" class="font-semibold text-sm text-slate-800">Models</span>
+                </div>
+                <div id="coord-file-rows"
+                  class="flex-grow min-h-[90px] max-h-52 overflow-y-auto rounded border border-slate-200 bg-slate-50/40 divide-y divide-slate-100">
+                </div>
+                <div class="flex items-center justify-between mt-3">
+                  <span data-i18n-soft="loadDropOrPickSeveral" id="coord-file-hint"
+                    class="text-[10px] text-slate-400">Drop or pick several .ifc files</span>
+                </div>
+              </div>
+
+              <!-- Right panel, viewer mode: model information -->
+              <div id="model-info-panel"
+                class="flex flex-col h-full bg-white p-4 rounded border border-slate-200/60 shadow-sm">
+                <p data-i18n="loadModelInformation"
+                  class="font-semibold text-sm text-slate-800 mb-3 border-b border-slate-200/60 pb-1">Model Information
+                </p>
+                <div class="grid grid-cols-4 gap-x-4 gap-y-2 text-[12px] flex-grow content-start">
+                  <div data-i18n="loadDate" class="text-slate-500 font-medium">Date:</div>
+                  <div id="info-date" class="col-span-3 text-slate-800 font-semibold truncate">-</div>
+
+                  <div data-i18n="loadFileSize" class="text-slate-500 font-medium">File Size:</div>
+                  <div id="info-size" class="col-span-3 text-slate-800 font-semibold truncate">-</div>
+
+                  <div data-i18n="loadSchema" class="text-slate-500 font-medium">Schema:</div>
+                  <div id="info-schema" class="col-span-3 text-slate-800 font-semibold truncate">-</div>
+
+                  <div data-i18n="loadApplication" class="text-slate-500 font-medium">Application:</div>
+                  <div id="info-app" class="col-span-3 text-slate-800 font-semibold truncate">-</div>
+
+                  <div data-i18n="loadPerson" class="text-slate-500 font-medium">Person:</div>
+                  <div id="info-person" class="col-span-3 text-slate-800 font-semibold truncate">-</div>
+
+                  <div data-i18n="loadUnits" class="text-slate-500 font-medium">Units:</div>
+                  <div id="info-units" class="col-span-3 text-slate-800 font-semibold truncate">-</div>
+
+                  <div data-i18n="loadLatLonElev" class="text-slate-500 font-medium">lat. / lon. / elev.:</div>
+                  <div id="info-coords" class="col-span-3 text-slate-800 font-semibold truncate">-</div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- Project information + contacts (feeds BCF assignment and
+                 the INFO/CONTACTS tabs of every Excel export) -->
+            <div id="project-info-block" class="bg-white p-4 rounded border border-slate-200 shadow-sm mt-6">
+              <!-- RASCI-style header: number + title always visible, rest collapsed -->
+              <div class="flex items-end gap-2">
+                <label class="text-[11px] text-slate-500 font-semibold shrink-0"><span
+                    data-i18n="loadProjectNumber">Project number</span>
+                  <input id="proj-number"
+                    class="mt-1 block w-24 text-xs px-2 py-1.5 border border-slate-300 rounded font-bold text-slate-800 focus:outline-none focus:border-blue-400"
+                    placeholder="0000" />
+                </label>
+                <label class="text-[11px] text-slate-500 font-semibold flex-1 min-w-0"><span
+                    data-i18n="loadProjectTitle">Project title</span>
+                  <input data-i18n-placeholder="loadAutoFromFirstModel" id="proj-title"
+                    class="mt-1 block w-full text-xs px-2 py-1.5 border border-slate-300 rounded font-bold text-slate-800 focus:outline-none focus:border-blue-400"
+                    placeholder="Auto from first model — click to rename" />
+                </label>
+                <button id="proj-info-toggle" type="button"
+                  class="shrink-0 flex items-center gap-1 px-2 py-1.5 text-[11px] font-semibold text-slate-500 hover:text-slate-700">
+                  <span data-i18n="loadDetails">Details</span> <span id="proj-contact-count"
+                    class="text-[10px] font-bold text-slate-400"></span>
+                  <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 transition-transform"
+                    id="proj-info-chev"></i>
+                </button>
+              </div>
+              <div id="proj-info-body" class="hidden mt-3 space-y-3">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                  <label class="text-[11px] text-slate-500 font-semibold"><span data-i18n="loadClient">Client</span>
+                    <input data-i18n-placeholder="loadClientName" id="proj-client"
+                      class="mt-1 w-full text-xs px-2 py-1.5 border border-slate-300 rounded font-normal focus:outline-none focus:border-blue-400"
+                      placeholder="Client name" />
+                  </label>
+                  <label class="text-[11px] text-slate-500 font-semibold"><span data-i18n="loadAddress">Address</span>
+                    <input data-i18n-placeholder="loadStreetCity" id="proj-address"
+                      class="mt-1 w-full text-xs px-2 py-1.5 border border-slate-300 rounded font-normal focus:outline-none focus:border-blue-400"
+                      placeholder="Street, City" />
+                  </label>
+                  <label class="text-[11px] text-slate-500 font-semibold"><span data-i18n="loadProjectType">Project
+                      type</span>
+                    <input data-i18n-placeholder="loadSelectOrType" id="proj-type" list="proj-type-options"
+                      class="mt-1 w-full text-xs px-2 py-1.5 border border-slate-300 rounded font-normal focus:outline-none focus:border-blue-400"
+                      placeholder="Select or type" />
+                    <datalist id="proj-type-options">
+                      <option value="Residential"></option>
+                      <option value="Commercial"></option>
+                      <option value="Industrial"></option>
+                      <option value="Infrastructure"></option>
+                      <option value="Healthcare"></option>
+                      <option value="Education"></option>
+                      <option value="Mixed-Use"></option>
+                    </datalist>
+                  </label>
+                </div>
+                <div class="flex items-center justify-end gap-2">
+                  <button data-i18n="loadExportProjectXlsx" id="proj-export" type="button"
+                    class="px-2 py-1 text-[11px] rounded border border-slate-300 text-slate-600 hover:bg-slate-50 font-semibold">Export
+                    project (.xlsx)</button>
+                  <button data-i18n="loadImportProjectXlsx" id="proj-import" type="button"
+                    class="px-2 py-1 text-[11px] rounded border border-slate-300 text-slate-600 hover:bg-slate-50 font-semibold">Import
+                    project (.xlsx)</button>
+                  <input id="proj-import-file" type="file" accept=".xlsx" class="hidden" />
+                </div>
+                <div class="flex items-center justify-between">
+                  <span data-i18n="loadContacts"
+                    class="text-[11px] font-semibold text-slate-500 uppercase">Contacts</span>
+                  <div class="flex items-center gap-2">
+                    <button data-i18n="loadAdd" id="proj-contact-add" type="button"
+                      class="px-2 py-1 text-[11px] rounded border border-slate-300 text-slate-600 hover:bg-slate-50 font-semibold">Add</button>
+                    <button data-i18n="loadImportContactsXlsx" id="proj-contact-import" type="button"
+                      class="px-2 py-1 text-[11px] rounded bg-blue-600 text-white hover:bg-blue-700 font-semibold">Import
+                      contacts (.xlsx)</button>
+                    <input id="proj-contact-file" type="file" accept=".xlsx" class="hidden" />
+                  </div>
+                </div>
+                <div class="overflow-x-auto">
+                  <table class="w-full text-[11px]">
+                    <thead>
+                      <tr class="text-left text-slate-400 uppercase text-[9px] border-b border-slate-200">
+                        <th data-i18n="loadName" class="py-1 pr-2">Name</th>
+                        <th data-i18n="loadContact" class="py-1 pr-2">Contact</th>
+                        <th data-i18n="loadCompany" class="py-1 pr-2">Company</th>
+                        <th data-i18n="loadRole" class="py-1 pr-2">Role</th>
+                        <th data-i18n="loadTeams" class="py-1 pr-2">Teams</th>
+                        <th class="py-1 w-6"></th>
+                      </tr>
+                    </thead>
+                    <tbody id="proj-contact-rows"></tbody>
+                  </table>
+                  <p data-i18n="loadNoContactsYetImport" id="proj-contact-empty"
+                    class="text-[11px] text-slate-400 italic py-2">No contacts yet. Import the
+                    Responsibility Matrix export or add people manually. Dropping the matrix .xlsx onto the dropzone
+                    also works.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Action buttons: Quantity Explorer + Open 3D Viewer -->
+            <div class="flex flex-col sm:flex-row gap-3 mt-6 w-full">
+              <button id="clear-cache-btn" type="button"
+                class="flex-1 flex items-center justify-center gap-2 py-2.5 px-4 bg-white border border-slate-300 hover:bg-red-50 hover:text-red-700 text-slate-700 text-[13px] font-bold rounded transition-colors shadow-sm">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                <span data-i18n="loadClearCachedData">Clear cached data</span>
+              </button>
+              <button id="open-explorer-btn" type="button" disabled
+                class="flex-1 flex items-center justify-center gap-2 py-2.5 px-4 bg-white border border-slate-300 hover:bg-blue-50 hover:text-blue-700 disabled:bg-slate-50 disabled:opacity-50 disabled:cursor-not-allowed text-slate-700 disabled:text-slate-400 text-[13px] font-bold rounded transition-colors shadow-sm">
+                <i data-lucide="table-properties" class="w-4 h-4"></i>
+                <span data-i18n="navAttributesExplorer">Attributes Explorer</span>
+              </button>
+              <button id="open-viewer-btn" type="button" disabled
+                class="flex-1 flex justify-center items-center gap-2 py-2.5 px-4 border border-transparent text-[13px] font-bold text-white bg-slate-900 hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-slate-900 disabled:bg-slate-300 disabled:text-slate-500 disabled:cursor-not-allowed transition-all duration-300 rounded">
+                <i data-lucide="box" class="w-4 h-4"></i>
+                <span data-i18n="loadOpen3dViewer">Open 3D Viewer</span>
+              </button>
+              <button id="coord-load-all" type="button" disabled
+                class="hidden flex-1 justify-center items-center gap-2 py-2.5 px-4 border border-transparent text-[13px] font-bold text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-600 disabled:bg-slate-300 disabled:text-slate-500 disabled:cursor-not-allowed transition-all duration-300 rounded">
+                <i data-lucide="boxes" class="w-4 h-4"></i>
+                <span data-i18n="loadLoadAllModels">Load all models</span>
+              </button>
+            </div>
+
+            <!-- System log: this panel is switched off. The markup below is commented out,
+                 so window.log (js/webifc/viewer-boot.js) writes nowhere until it is restored. -->
+            <!--
+            <div id="logContainer" class="hidden flex-col gap-4 mt-6 pt-6 border-t border-slate-200 w-full shrink-0">
+              <details class="group bg-white border border-slate-200 rounded shadow-sm overflow-hidden transition-all"
+                open>
+                <summary
+                  class="flex justify-between items-center font-medium cursor-pointer list-none p-4 hover:bg-white transition-colors [&::-webkit-details-marker]:hidden">
+                  <span class="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-2">
+                    <i data-lucide="terminal" class="w-4 h-4 text-blue-500"></i>
+                    <span>System Log</span>
+                  </span>
+                  <span
+                    class="transition-transform duration-200 group-open:rotate-180 bg-slate-100 p-1 rounded text-slate-500 group-hover:bg-slate-200">
+                    <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                  </span>
+                </summary>
+                <div class="p-4 border-t border-slate-100 bg-slate-50/50">
+                  <div id="logOutput"
+                    class="bg-slate-900 text-slate-300 font-mono text-[12px] p-4 rounded-lg h-40 overflow-y-auto whitespace-pre-wrap leading-relaxed shadow-inner border border-slate-800">
+                  </div>
+                </div>
+              </details>
+            </div>
+            -->
+          </div>
+
+        </section>
+
+        <!-- ============== 3D VIEWER (nav-viewer) ==============
+             Owner: src/main.js (engine, toolbar, tools). Tablet toolbar: src/tablet-ui.js.
+             #ext-dock-top holds the External Data toolbar while that panel is docked. -->
+        <div id="ext-dock-top" data-viewer-theme data-viewer-data-theme class="hidden w-full shrink-0"></div>
+        <section id="viewer-3d-section"
+          class="hidden flex-col flex-1 w-full bg-slate-100 relative min-h-0 border-t border-slate-200">
+
+          <div id="three-container" class="w-full h-full relative overflow-hidden">
+
+            <!-- Top filename bar -->
+            <div id="viewer-topbar" data-viewer-theme
+              class="hidden absolute top-0 left-0 right-0 z-[30] items-center justify-between px-4 py-2 bg-white/95 backdrop-blur-sm border-b border-slate-200 shadow-sm">
+              <div class="flex items-center gap-2 text-slate-800 min-w-0">
+                <i data-lucide="box" class="w-4 h-4 text-blue-600 shrink-0"></i>
+                <span data-i18n-soft="v3dNoFile" id="viewer-filename"
+                  class="text-xs font-semibold text-slate-600 truncate" title="No file">No
+                  file</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span id="viewer-status" class="text-[11px] text-slate-500"></span>
+              </div>
+            </div>
+
+            <!-- Loading bar -->
+            <div id="viewer-progress-container" data-viewer-theme class="hidden">
+              <div id="viewer-progress-bar" style="width: 0%"></div>
+            </div>
+
+            <!-- Loading pill -->
+            <div id="viewer-loading" data-viewer-theme class="hidden">
+              <div class="v3d-spinner"></div>
+              <span data-i18n-soft="v3dLoadingGeometry" id="viewer-loading-text">Loading geometry…</span>
+            </div>
+
+            <div id="dimension-labels" data-viewer-theme></div>
+
+            <div id="prop-popup" data-viewer-data-theme data-viewer-theme class="properties-popup closed">
+              <div id="prop-popup-resize-handle"></div>
+              <div class="properties-popup-header">
+                <span data-i18n="v3dSelectedProperties" class="text-sm font-semibold">Selected Properties</span>
+                <button data-i18n-title="v3dCloseProperties" id="prop-popup-close" class="prop-popup-close"
+                  title="Close properties">
+                  <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+              </div>
+              <div id="prop-popup-tabs" class="prop-popup-tabs">
+                <button data-i18n="v3dProperties" type="button" class="prop-tab active"
+                  data-prop-tab="properties">Properties</button>
+                <button data-i18n="v3dQuantities" type="button" class="prop-tab"
+                  data-prop-tab="quantities">Quantities</button>
+              </div>
+              <div id="prop-popup-content" class="overflow-y-auto p-4 text-xs flex-1 bg-white">
+                <p data-i18n-soft="v3dNoSelection" class="text-slate-400 italic text-center py-8">No selection</p>
+              </div>
+            </div>
+
+            <div id="classifier-popup" data-viewer-theme class="properties-popup classifier-popup closed">
+              <div class="properties-popup-header">
+                <span data-i18n="v3dFilterClassifier" class="text-sm font-semibold">Filter &amp; Classifier</span>
+                <button data-i18n-title="v3dClose" id="classifier-popup-close" class="prop-popup-close" title="Close">
+                  <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+              </div>
+              <div id="fc-tabs" class="prop-popup-tabs">
+                <button data-i18n="v3dClassifier" type="button" class="prop-tab active"
+                  data-fc-tab="classifier">Classifier</button>
+                <button data-i18n="v3dFilter" type="button" class="prop-tab" data-fc-tab="filter">Filter</button>
+                <button data-i18n="v3dRelExternal" type="button" class="prop-tab" data-fc-tab="ext-filter">Rel. /
+                  External</button>
+              </div>
+              <div id="classifier-popup-content" class="classifier-content flex-1 bg-white">
+                <p data-i18n-soft="v3dNoModelLoaded" class="text-slate-400 italic text-center py-8">No model loaded</p>
+              </div>
+              <div id="filter-popup-content" class="classifier-content flex-1 bg-white" style="display:none">
+                <p data-i18n-soft="v3dNoModelLoaded" class="text-slate-400 italic text-center py-8">No model loaded</p>
+              </div>
+              <div id="ext-filter-popup-content" data-viewer-data-theme class="classifier-content flex-1 bg-white" style="display:none">
+                <p data-i18n-soft="v3dNoExternalData" class="text-slate-400 italic text-center py-8">No external data
+                </p>
+              </div>
+            </div>
+
+            <!-- re-parented to <body> and re-classed as a left dock by main.js at boot -->
+            <div id="settings-popup" data-viewer-theme class="settings-popup closed">
+              <div class="properties-popup-header">
+                <span data-i18n="v3dSettings" class="text-sm font-semibold">Settings</span>
+                <button data-i18n-title="v3dCloseSettings" id="settings-popup-close" class="prop-popup-close"
+                  title="Close settings">
+                  <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+              </div>
+              <div id="settings-popup-content" class="settings-content flex-1 bg-white">
+                <p data-i18n-soft="v3dLoading" class="text-slate-400 italic text-center py-8">Loading…</p>
+              </div>
+            </div>
+
+            <!-- Bottom toolbar -->
+            <div class="viewer-controls" data-viewer-theme>
+              <button data-i18n-aria="v3dFitToView" data-i18n-title="v3dFitToView" id="v3d-btn-fit" class="viewer-btn"
+                title="Fit to view" aria-label="Fit to view">
+                <i data-lucide="focus"></i>
+              </button>
+              <button data-i18n-aria="v3dEnhancedNavigation" data-i18n-title="v3dEnhancedNavigationOrbitAround"
+                id="v3d-btn-nav" class="viewer-btn" title="Enhanced navigation (orbit around clicked point)"
+                aria-label="Enhanced navigation">
+                <i data-lucide="rotate-3d"></i>
+              </button>
+              <button data-i18n-aria="v3dFirstPersonWalk" data-i18n-title="v3dFirstPersonWalkWasd" id="v3d-btn-walk"
+                class="viewer-btn" title="First-person walk (WASD, Esc to exit)" aria-label="First-person walk">
+                <i data-lucide="person-standing"></i>
+              </button>
+              <div id="v3d-dimension-group" class="viewer-menu-group">
+                <button data-i18n-aria="v3dDimensionTools" data-i18n-title="v3dDimensionTools" id="v3d-btn-dimension"
+                  class="viewer-btn viewer-menu-toggle viewer-menu-toggle-icon" title="Dimension tools"
+                  aria-label="Dimension tools" aria-haspopup="true" aria-expanded="false">
+                  <i data-lucide="ruler"></i>
+                </button>
+                <div data-i18n-aria="v3dDimensionTools" id="v3d-dimension-menu" class="viewer-menu-panel" role="menu"
+                  aria-label="Dimension tools">
+                  <button data-i18n-aria="v3dMeasureDistance" data-i18n-title="v3dMeasureDistance" id="v3d-btn-measure"
+                    class="viewer-btn viewer-menu-item" title="Measure distance" aria-label="Measure distance"
+                    role="menuitem">
+                    <i data-lucide="ruler"></i>
+                    <span data-i18n="v3dMeasureDistance">Measure distance</span>
+                  </button>
+                  <button data-i18n-aria="v3dAutoDimensionHoles" data-i18n-title="v3dAutoDimensionHoles"
+                    id="v3d-btn-autodim" class="viewer-btn viewer-menu-item" title="Auto Dimension (Holes)"
+                    aria-label="Auto Dimension (Holes)" role="menuitem">
+                    <i data-lucide="hammer"></i>
+                    <span data-i18n="v3dAutoDimension">Auto dimension</span>
+                  </button>
+                  <button data-i18n-aria="v3dAxisMeasure" data-i18n-title="v3dAxisMeasureTip" id="v3d-btn-axismeasure"
+                    class="viewer-btn viewer-menu-item"
+                    title="3-axis measure: clear distances from a wall, floor or ceiling" aria-label="3-axis measure"
+                    role="menuitem">
+                    <i data-lucide="axis-3d"></i>
+                    <span data-i18n="v3dAxisMeasure">3-axis measure</span>
+                  </button>
+                  <button data-i18n-aria="v3dArea" data-i18n-title="v3dAreaTip" id="v3d-btn-area"
+                    class="viewer-btn viewer-menu-item"
+                    title="Area: room from a floor click, net area of any other face" aria-label="Area" role="menuitem">
+                    <i data-lucide="square-dimensions"></i>
+                    <span data-i18n="v3dArea">Area</span>
+                  </button>
+                </div>
+              </div>
+              <div id="v3d-section-group" class="viewer-menu-group">
+                <button data-i18n-aria="v3dSectionTools" data-i18n-title="v3dSectionTools" id="v3d-btn-section"
+                  class="viewer-btn viewer-menu-toggle viewer-menu-toggle-icon" title="Section tools"
+                  aria-label="Section tools" aria-haspopup="true" aria-expanded="false">
+                  <i data-lucide="scissors"></i>
+                </button>
+                <div data-i18n-aria="v3dSectionTools" id="v3d-section-menu" class="viewer-menu-panel" role="menu"
+                  aria-label="Section tools">
+                  <button data-i18n-aria="v3dSectionPlane" data-i18n-title="v3dSectionPlane" id="v3d-btn-clip"
+                    class="viewer-btn viewer-menu-item" title="Section plane" aria-label="Section plane"
+                    role="menuitem">
+                    <i data-lucide="square-mouse-pointer"></i>
+                    <span data-i18n="v3dSectionPlane">Section plane</span>
+                  </button>
+                  <button data-i18n-aria="v3dHorizontalSectionDown" data-i18n-title="v3dHorizontalSectionDown"
+                    id="v3d-btn-section-down" class="viewer-btn viewer-menu-item" title="Horizontal section down"
+                    aria-label="Horizontal section down" role="menuitem">
+                    <i data-lucide="square-centerline-dashed-vertical"></i>
+                    <span data-i18n="v3dHorizontalSection">Horizontal section</span>
+                  </button>
+                  <button data-i18n-aria="v3dClippingBox" data-i18n-title="v3dClippingBox" id="v3d-btn-clipbox"
+                    class="viewer-btn viewer-menu-item" title="Clipping box" aria-label="Clipping box" role="menuitem">
+                    <i data-lucide="box"></i>
+                    <span data-i18n="v3dSectionBox">Section box</span>
+                  </button>
+                </div>
+              </div>
+              <button data-i18n-aria="v3dPropertiesPanel" data-i18n-title="v3dPropertiesPanel" id="v3d-btn-properties"
+                class="viewer-btn" title="Properties panel" aria-label="Properties panel">
+                <i data-lucide="info"></i>
+              </button>
+              <button data-i18n-aria="v3dFilterAndClassifier" data-i18n-title="v3dFilterClassifier"
+                id="v3d-btn-classifier" class="viewer-btn" title="Filter &amp; Classifier"
+                aria-label="Filter and Classifier">
+                <i data-lucide="layers-2"></i>
+              </button>
+              <button data-i18n-aria="v3dProjectGridsAxes" data-i18n-title="v3dProjectGridsAxes" id="v3d-btn-grids"
+                class="viewer-btn" title="Project grids / axes" aria-label="Project grids / axes">
+                <i data-lucide="frame"></i>
+              </button>
+              <button data-i18n-aria="v3dIsolateSelection" data-i18n-title="v3dIsolateSelection" id="v3d-btn-isolate"
+                class=" viewer-btn" title="Isolate selection" aria-label="Isolate selection">
+                <i data-lucide="eye-off"></i>
+              </button>
+              <button data-i18n-aria="v3dResetAllFilters" data-i18n-title="v3dResetAllFilters"
+                id="v3d-btn-reset-filters" class="viewer-btn" title="Reset all filters" aria-label="Reset all filters">
+                <i data-lucide="refresh-cw-off"></i>
+              </button>
+              <button data-i18n-aria="v3dSettings" data-i18n-title="v3dSettings" id="v3d-btn-settings"
+                class="viewer-btn" title="Settings" aria-label="Settings">
+                <i data-lucide="settings"></i>
+              </button>
+              <button data-i18n-aria="v3dLoadedModels" data-i18n-title="v3dLoadedModels" id="v3d-btn-models"
+                class="hidden viewer-btn" title="Loaded models" aria-label="Loaded models">
+                <i data-lucide="boxes"></i>
+              </button>
+              <!-- Additional tools flyout: Attribute explorer / IDS Validation /
+                   External Data / DXF Export. Original IDs kept, all wiring intact. -->
+              <div id="v3d-tools-group" class="viewer-menu-group">
+                <button data-i18n-aria="v3dAdditionalTools" data-i18n-title="v3dAdditionalTools" id="v3d-btn-tools"
+                  class="viewer-btn viewer-menu-toggle viewer-menu-toggle-icon" title="Additional tools"
+                  aria-label="Additional tools" aria-haspopup="true" aria-expanded="false">
+                  <i data-lucide="command"></i>
+                </button>
+                <div data-i18n-aria="v3dAdditionalTools" id="v3d-tools-menu" class="viewer-menu-panel" role="menu"
+                  aria-label="Additional tools">
+                  <button data-i18n-aria="navAttributesExplorer" data-i18n-title="v3dToggleAttributesExplorerPanel"
+                    id="qcp-btn-explorer-dock" class="viewer-btn viewer-menu-item"
+                    title="Toggle Attributes Explorer panel" aria-label="Attributes Explorer" role="menuitem">
+                    <i data-lucide="table-properties"></i>
+                    <span data-i18n="v3dAttributeExplorer">Attribute explorer</span>
+                  </button>
+                  <button data-i18n-aria="v3dIdsValidation" data-i18n-title="v3dToggleNonCompliantHighlight"
+                    id="qcp-btn-outliner" class="viewer-btn viewer-menu-item" title="Toggle non-compliant highlight"
+                    aria-label="IDS Validation" role="menuitem">
+                    <i data-lucide="circle-check-big"></i>
+                    <span data-i18n="v3dIdsValidation">IDS Validation</span>
+                  </button>
+                  <button data-i18n-aria="navExternalData" data-i18n-title="v3dToggleExternalDataPanel"
+                    id="ext-btn-dock" class="viewer-btn viewer-menu-item" title="Toggle External Data panel"
+                    aria-label="External Data" role="menuitem">
+                    <i data-lucide="database"></i>
+                    <span data-i18n="navExternalData">External Data</span>
+                  </button>
+                  <button data-i18n-aria="v3dExportDxf" data-i18n-title="v3dExportDxf" id="v3d-btn-dxf"
+                    class="viewer-btn viewer-menu-item" title="Export DXF" aria-label="Export DXF" role="menuitem">
+                    <i data-lucide="file-input"></i>
+                    <span data-i18n="v3dDxfExport">DXF Export</span>
+                  </button>
+                  <button data-i18n-aria="v3dExport3d" data-i18n-title="v3dExport3dGlbObj" id="v3d-btn-export3d"
+                    class="viewer-btn viewer-menu-item" title="Export 3D (GLB / OBJ / STL)" aria-label="Export 3D"
+                    role="menuitem">
+                    <i data-lucide="box"></i>
+                    <span data-i18n="v3d3dExport">3D Export</span>
+                  </button>
+                  <button data-i18n-aria="v3dCompareModels" data-i18n-title="v3dCompareModelsAVs" id="coo-btn-diff"
+                    class="viewer-btn viewer-menu-item" title="Compare models (A vs B)" aria-label="Compare models"
+                    role="menuitem">
+                    <i data-lucide="git-compare"></i>
+                    <span data-i18n="v3dCompareModels">Compare models</span>
+                  </button>
+                  <button data-i18n-aria="v3dClashReview" data-i18n-title="v3dToggleClashReviewPanel"
+                    id="cls-btn-review" class="viewer-btn viewer-menu-item" title="Toggle Clash Review panel"
+                    aria-label="Clash Review" role="menuitem">
+                    <i data-lucide="squares-exclude"></i>
+                    <span data-i18n="v3dClashReview">Clash Review</span>
+                  </button>
+                </div>
+              </div>
+              <button data-i18n-aria="navIssueManagement" data-i18n-title="v3dIssueManagementBcf" id="coo-btn-bcf"
+                class="viewer-btn" title="Issue Management (BCF)" aria-label="Issue Management">
+                <i data-lucide="message-square-warning"></i>
+              </button>
+            </div>
+
+            <!-- Gizmo cluster -->
+            <div class="viewer-gizmo-cluster" data-viewer-theme>
+              <button data-i18n-aria="v3dRotateLeft90Deg" data-i18n-title="v3dRotateLeft90Deg" id="v3d-btn-rot-left"
+                class="viewer-gizmo-btn" title="Rotate left 90 deg" aria-label="Rotate left 90 deg">
+                <i data-lucide="rotate-ccw"></i>
+              </button>
+              <button data-i18n-aria="v3dResetView" data-i18n-title="v3dResetView" id="v3d-btn-reset"
+                class="viewer-gizmo-btn" title="Reset view" aria-label="Reset view">
+                <i data-lucide="house"></i>
+              </button>
+              <button data-i18n-aria="v3dRotateRight90Deg" data-i18n-title="v3dRotateRight90Deg" id="v3d-btn-rot-right"
+                class="viewer-gizmo-btn" title="Rotate right 90 deg" aria-label="Rotate right 90 deg">
+                <i data-lucide="rotate-cw"></i>
+              </button>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ============== STRUCTURE INSPECTOR (nav-tree) ==============
+             Owner: src/main.js. -->
+        <section id="tree-inspector-section" data-viewer-data-theme data-viewer-theme
+          class="hidden flex-row flex-1 w-full bg-white relative min-h-0 border-t border-slate-200">
+
+          <!-- LEFT: Spatial Structure -->
+          <div class="w-1/2 flex flex-col h-full overflow-hidden border-r border-slate-200">
+            <div
+              class="py-2 px-4 border-b border-slate-200 bg-slate-50 flex items-center justify-center flex-col shrink-0">
+              <div class="font-semibold text-slate-700 text-sm flex items-center gap-2">
+                <i data-lucide="folder-tree" class="w-4 h-4 text-slate-400"></i>
+                <span data-i18n="treeStructureTree">Structure Tree</span>
+              </div>
+              <select data-i18n-title="treeModelToInspect" id="tree-model-select" title="Model to inspect"
+                class="text-xs text-slate-600 font-normal mt-1 max-w-[90%] truncate px-2 py-1 border border-slate-200 rounded bg-white focus:outline-none focus:border-slate-400">
+                <option data-i18n-soft="treeNoFileLoaded" value="">No file loaded</option>
+              </select>
+            </div>
+
+            <div id="tree-mode-bar" class="tree-mode-bar shrink-0">
+              <button data-i18n="treeStructureTree" type="button" class="tree-mode-btn active"
+                data-tree-mode="structure">Structure Tree</button>
+              <button data-i18n="treeType" type="button" class="tree-mode-btn" data-tree-mode="type">Type</button>
+              <button data-i18n="tbIfcClass" type="button" class="tree-mode-btn" data-tree-mode="class">IFC
+                Class</button>
+              <button data-i18n="treeMaterials" type="button" class="tree-mode-btn"
+                data-tree-mode="materials">Materials</button>
+            </div>
+
+            <div id="tree-search-bar"
+              class="px-3 py-2 border-b border-slate-200 bg-white shrink-0 flex items-center gap-2">
+              <input data-i18n-placeholder="treeSearchNameClassOr" id="tree-search-input" type="text"
+                placeholder="Search name, class or GUID…"
+                class="flex-1 min-w-0 text-xs px-2 py-1.5 border border-slate-300 rounded focus:outline-none focus:border-slate-500"
+                autocomplete="off" spellcheck="false" />
+              <span id="tree-search-count" class="text-[10px] text-slate-400 whitespace-nowrap hidden"></span>
+              <button data-i18n-title="treeClearSearch" id="tree-search-clear" type="button"
+                class="hidden w-5 h-5 flex items-center justify-center rounded text-slate-400 hover:text-slate-700"
+                title="Clear search">×</button>
+            </div>
+
+            <div id="tree-root" class="tree-pane flex-1 min-h-0 overflow-y-auto p-4"></div>
+
+            <div class="bg-slate-100 p-2 border-t border-slate-200 flex justify-between items-center shrink-0">
+              <div class="flex gap-2">
+                <button data-i18n-title="treeExpandAll" id="tree-btn-expand"
+                  class="w-6 h-6 flex items-center justify-center rounded bg-white border border-slate-300 text-slate-600 hover:text-slate-900 hover:border-slate-500 transition shadow-sm"
+                  title="Expand all">
+                  <i data-lucide="plus" class="w-3 h-3"></i>
+                </button>
+                <button data-i18n-title="treeCollapseAll" id="tree-btn-collapse"
+                  class="w-6 h-6 flex items-center justify-center rounded bg-white border border-slate-300 text-slate-600 hover:text-slate-900 hover:border-slate-500 transition shadow-sm"
+                  title="Collapse all">
+                  <i data-lucide="minus" class="w-3 h-3"></i>
+                </button>
+              </div>
+              <span data-i18n="treeClickNodeForProperties" class="text-xs text-slate-500">Click node for
+                properties</span>
+            </div>
+          </div>
+
+          <!-- RIGHT: Element Properties -->
+          <div class="w-1/2 flex flex-col h-full overflow-hidden">
+            <div
+              class="py-2 px-4 border-b border-slate-200 bg-slate-50 flex items-center justify-center flex-col shrink-0">
+              <div class="font-semibold text-slate-700 text-sm flex items-center gap-2">
+                <i data-lucide="info" class="w-4 h-4 text-slate-400"></i>
+                <span data-i18n="treeElementProperties">Element Properties</span>
+              </div>
+              <div data-i18n="treeSelectedElementDetails" class="text-xs text-slate-500 font-normal mt-1">Selected
+                element details</div>
+            </div>
+
+            <div id="tree-prop-tabs" class="prop-popup-tabs shrink-0">
+              <button data-i18n="v3dProperties" type="button" class="prop-tab active"
+                data-prop-tab="properties">Properties</button>
+              <button data-i18n="v3dQuantities" type="button" class="prop-tab"
+                data-prop-tab="quantities">Quantities</button>
+            </div>
+
+            <div id="tree-prop-content" class="flex-1 min-h-0 overflow-y-auto p-6 text-xs bg-white">
+              <div id="tree-prop-empty" class="h-full flex flex-col items-center justify-center text-slate-400">
+                <i data-lucide="mouse-pointer-click" class="w-10 h-10 mb-3 text-slate-300"></i>
+                <p data-i18n-soft="treeSelectAnElementIn" class="text-sm">Select an element in the Structure Tree.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- ============== /STRUCTURE INSPECTOR SECTION ============== -->
+
+        <!-- ============== QUALITY REPORT (nav-quality) ==============
+             Static board filled by id from js/webifc/qcp-dashboard.js.
+             Wired by js/webifc/qcp-boot.js. -->
+        <section id="quality-report-section" data-viewer-theme data-viewer-data-theme
+          class="hidden flex-col flex-1 w-full bg-slate-50 relative min-h-0 border-t border-slate-200"
+          style="display:none;">
+          <div class="flex-1 min-h-0 overflow-y-auto w-full">
+            <div class="max-w-5xl mx-auto p-6 space-y-4">
+              <div class="flex items-center justify-between">
+                <h2 data-i18n="qrQualityControlDashboard" class="text-base font-bold text-slate-800">Quality Control
+                  Dashboard</h2>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 items-stretch">
+                <!-- Project Information -->
+                <div
+                  class="bg-white p-5 border border-white flex flex-col gap-5 h-[435px] w-full rounded-lg shadow-[0_8px_30px_rgba(0,0,0,0.06)]">
+                  <h2 class="text-[16px] font-bold text-slate-800 border-b border-slate-100 pb-2 flex items-center">
+                    <i data-lucide="folder-open" class="text-slate-800 w-4 h-4 mr-2"></i> <span
+                      data-i18n="qrProjectInformation">Project Information</span>
+                  </h2>
+                  <div class="flex flex-col gap-2 text-[13px]">
+                    <div class="flex justify-between items-center"><span data-i18n="qrProjectName"
+                        class="text-slate-500">Project Name:</span>
+                      <span class="text-slate-900 font-bold truncate max-w-[200px]" id="qr-project-name"
+                        title="-">-</span>
+                    </div>
+                    <div class="flex justify-between items-center"><span data-i18n="qrFileName"
+                        class="text-slate-500">File Name:</span>
+                      <span class="text-slate-900 font-semibold truncate max-w-[200px]" id="qr-file-name">-</span>
+                    </div>
+                    <div class="flex justify-between items-center"><span data-i18n="loadSchema"
+                        class="text-slate-500">Schema:</span>
+                      <span class="text-slate-900 font-semibold truncate max-w-[80px]" id="qr-schema">-</span>
+                    </div>
+                    <div class="flex justify-between items-center"><span data-i18n="qrAuthor"
+                        class="text-slate-500">Author:</span>
+                      <span class="text-slate-900 font-semibold truncate max-w-[160px]" id="qr-person">-</span>
+                    </div>
+                  </div>
+                  <div class="flex flex-col gap-2 text-[13px] border-t border-slate-100 pt-4">
+                    <div class="flex justify-between items-center mb-1"><span data-i18n="qrRulesDictionary"
+                        class="font-bold text-slate-700">Rules
+                        Dictionary</span></div>
+                    <div class="flex justify-between items-center"><span data-i18n="qrRulesFile"
+                        class="text-slate-500">Rules File:</span>
+                      <span class="text-slate-900 font-semibold truncate max-w-[200px]" id="qr-rules-file-name"
+                        title="No file loaded">-</span>
+                    </div>
+                    <div class="flex justify-between items-center"><span data-i18n="qrFormat"
+                        class="text-slate-500">Format:</span>
+                      <span data-i18n-soft="qrNone"
+                        class="bg-slate-100 text-slate-500 text-[10px] font-bold px-2 py-0.5 uppercase tracking-wider rounded shrink-0"
+                        id="qr-rule-type">None</span>
+                    </div>
+                    <div class="flex justify-between items-center"><span data-i18n="qrQcheckCustomRules"
+                        class="text-slate-500">QCheck Custom
+                        Rules:</span>
+                      <span class="text-blue-600 font-bold" id="qr-qcheck-rules">0</span>
+                    </div>
+                    <span class="hidden" id="qr-unique-specs">0</span><span class="hidden" id="qr-unique-reqs">0</span>
+                  </div>
+                  <div class="grid grid-cols-2 gap-3 mt-auto pt-0">
+                    <button onclick="document.getElementById('rulesInput').click()"
+                      class="w-full flex justify-center items-center py-2 px-2 border border-slate-300 text-[12px] font-bold text-slate-700 bg-slate-50 hover:border-accent hover:text-accent transition-all duration-300 rounded">
+                      <i data-lucide="file-input" class="w-4 h-4 mr-1.5"></i> <span data-i18n="tbLoadRules">Load
+                        Rules</span>
+                    </button>
+                    <button id="btnRunGlobalInspection" disabled
+                      class="w-full flex items-center justify-center py-2 px-2 border border-transparent text-[12px] font-bold text-white bg-slate-900 hover:bg-accent disabled:bg-slate-300 disabled:text-slate-500 disabled:cursor-not-allowed transition-all duration-300 shadow-sm rounded">
+                      <i data-lucide="play" class="w-4 h-4 mr-1.5"></i> <span data-i18n="qrRunInspection">Run
+                        Inspection</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- IDS Compliance -->
+                <div
+                  class="bg-white p-5 border border-white flex flex-col gap-4 h-[435px] w-full rounded-lg shadow-[0_8px_30px_rgba(0,0,0,0.06)]">
+                  <div class="flex justify-between items-center border-b border-slate-100 pb-2">
+                    <h2 class="text-[16px] font-bold text-slate-800 flex items-center"><i data-lucide="shield-check"
+                        class="text-slate-500 w-5 h-5 mr-2"></i> <span data-i18n="qrIdsCompliance">IDS Compliance</span>
+                    </h2>
+                    <span class="text-xl font-bold text-slate-800" id="qr-ids-percent-text">0%</span>
+                  </div>
+                  <div class="w-full bg-slate-200 rounded-full h-2.5">
+                    <div id="qr-ids-bar" class="bg-emerald-500 h-2.5 rounded-full transition-all duration-1000 ease-out"
+                      style="width:0%"></div>
+                  </div>
+                  <div id="qr-ids-errors-text" class="flex flex-wrap items-center gap-2 text-[12px] font-medium mt-2">
+                    <span data-i18n-soft="qr0Mismatches"
+                      class="bg-red-50 text-red-700 px-2 py-0.5 rounded border border-red-200" id="qr-ids-mismatches">0
+                      Mismatches</span>
+                    <span data-i18n-soft="qr0MissingValues"
+                      class="bg-amber-50 text-amber-700 px-2 py-0.5 rounded border border-amber-200"
+                      id="qr-ids-missing-vals">0 Missing Values</span>
+                  </div>
+                  <div class="mt-2 overflow-y-auto scrollbar-thin pr-1" id="qr-ids-lists">
+                    <p data-i18n-soft="qrRunInspectionToView" class="text-[12px] text-slate-500 italic">Run inspection
+                      to view details.</p>
+                  </div>
+                </div>
+
+                <!-- QCheck Validation -->
+                <div
+                  class="bg-white p-5 border border-white flex flex-col gap-4 h-[435px] w-full rounded-lg shadow-[0_8px_30px_rgba(0,0,0,0.06)]">
+                  <div class="flex justify-between items-center border-b border-slate-100 pb-2">
+                    <h2 class="text-[16px] font-bold text-slate-800 flex items-center"><i data-lucide="check-circle"
+                        class="text-slate-500 w-5 h-5 mr-2"></i> <span data-i18n="qrQcheckValidation">QCheck
+                        Validation</span></h2>
+                    <span class="text-xl font-bold text-blue-900" id="qr-qcheck-percent-text">0%</span>
+                  </div>
+                  <div class="w-full bg-blue-100 rounded-full h-2.5">
+                    <div id="qr-qcheck-bar" class="bg-blue-500 h-2.5 rounded-full transition-all duration-1000 ease-out"
+                      style="width:0%">
+                    </div>
+                  </div>
+                  <div id="qr-qc-errors-text" class="flex flex-wrap items-center gap-2 text-[12px] font-medium mt-2">
+                    <span data-i18n-soft="qr0Errors"
+                      class="bg-red-50 text-red-700 px-2 py-0.5 rounded border border-red-200" id="qr-qc-errors">0
+                      Errors</span>
+                    <span data-i18n-soft="qr0Warnings"
+                      class="bg-amber-50 text-amber-700 px-2 py-0.5 rounded border border-amber-200" id="qr-qc-warns">0
+                      Warnings</span>
+                    <span data-i18n-soft="qr0Info"
+                      class="bg-sky-50 text-sky-700 px-2 py-0.5 rounded border border-sky-200" id="qr-qc-infos">0
+                      Info</span>
+                  </div>
+                  <div class="mt-2 overflow-y-auto scrollbar-thin pr-1" id="qr-qcheck-lists">
+                    <p data-i18n-soft="qrRunInspectionToView" class="text-[12px] text-blue-400 italic">Run inspection
+                      to view details.</p>
+                  </div>
+                </div>
+
+                <!-- Spatial Integrity -->
+                <div
+                  class="bg-white p-5 border border-white flex flex-col gap-4 h-[435px] w-full rounded-lg shadow-[0_8px_30px_rgba(0,0,0,0.06)]">
+                  <div class="flex justify-between items-center border-b border-slate-100 pb-2">
+                    <h2 class="text-[16px] font-bold text-slate-800 flex items-center"><i data-lucide="layers"
+                        class="text-slate-500 w-5 h-5 mr-2"></i> <span data-i18n="qrSpatialIntegrity">Spatial
+                        Integrity</span></h2>
+                    <button id="btnRunIntegrity" disabled
+                      class="flex items-center gap-1.5 py-1.5 px-3 text-[12px] font-bold text-white bg-slate-900 hover:bg-accent disabled:bg-slate-300 disabled:text-slate-500 disabled:cursor-not-allowed transition-all duration-300 shadow-sm rounded-lg">
+                      <i data-lucide="play" class="w-3.5 h-3.5"></i> <span data-i18n="qrRunAnalysis">Run analysis</span>
+                    </button>
+                  </div>
+                  <div class="mt-2 flex-grow min-h-0 overflow-y-auto scrollbar-thin pr-2 flex flex-col gap-3">
+                    <div id="qc-integrity">
+                      <p data-i18n-soft="qrClickRunAnalysisTo" class="text-[12px] text-slate-500 italic">Click “Run
+                        analysis” to check model integrity (no
+                        rules
+                        required).</p>
+                    </div>
+                    <div id="qc-spatial-lists" class="flex flex-col gap-2"></div>
+                  </div>
+                </div>
+
+                <!-- [IDS] Class Issues -->
+                <div
+                  class="bg-white p-5 border border-white flex flex-col gap-4 h-[435px] w-full rounded-lg shadow-[0_8px_30px_rgba(0,0,0,0.06)]">
+                  <div class="flex justify-between items-center border-b border-slate-100 pb-2">
+                    <h2 class="text-[16px] font-bold text-slate-800 flex items-center"><i
+                        data-lucide="bar-chart-horizontal" class="text-slate-500 w-5 h-5 mr-2"></i> <span
+                        data-i18n="qrIdsIfcClassIssues">[IDS] IFC Class
+                        Issues</span></h2>
+                  </div>
+                  <div id="qr-class-bars"
+                    class="flex flex-col gap-2 overflow-y-auto pr-2 scrollbar-thin max-h-[330px] flex-grow">
+                    <p data-i18n-soft="qrRunInspectionToCalculate" class="text-[12px] text-slate-500 italic">Run
+                      inspection to calculate scores by class.</p>
+                  </div>
+                </div>
+
+                <!-- [QCheck] Class Issues -->
+                <div
+                  class="bg-white p-5 border border-white flex flex-col gap-4 h-[435px] w-full rounded-lg shadow-[0_8px_30px_rgba(0,0,0,0.06)]">
+                  <div class="flex justify-between items-center border-b border-slate-100 pb-2">
+                    <h2 class="text-[16px] font-bold text-slate-800 flex items-center"><i
+                        data-lucide="bar-chart-horizontal" class="text-slate-500 w-5 h-5 mr-2"></i> <span
+                        data-i18n="qrQcheckIfcClassIssues">[QCheck] IFC Class
+                        Issues</span></h2>
+                  </div>
+                  <div id="qr-qcheck-class-bars"
+                    class="flex flex-col gap-2 overflow-y-auto pr-2 scrollbar-thin max-h-[330px] flex-grow">
+                    <p data-i18n-soft="qrRunInspectionToCalculate" class="text-[12px] text-slate-500 italic">Run
+                      inspection to calculate scores by class.</p>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- ============== /QUALITY REPORT ============== -->
+
+        <!-- ============== ATTRIBUTES EXPLORER (nav-explorer) ==============
+             Audit table (js/webifc/qcp-audittable.js). Wired by js/webifc/qcp-boot.js.
+             Class qcp-dock: docked under the 3D viewer. -->
+        <div id="editorSection" data-viewer-theme data-viewer-data-theme
+          class="hidden flex-col flex-1 w-full bg-slate-100 relative min-h-0 border-t border-slate-200">
+          <div data-i18n-title="qxDragToResize" id="qcp-dock-resizer" title="Drag to resize"></div>
+          <div id="table-container" class="relative shadow-sm w-full flex-1 min-h-0 bg-slate-50"
+            style="display:none; overflow:hidden;">
+            <!-- Tabulator mounts here -->
+            <div id="tabulator-grid" style="height:100%;width:100%;min-height:400px;"></div>
+          </div>
+
+          <div id="editor-placeholder"
+            class="flex-1 flex flex-col items-center justify-center text-slate-400 bg-slate-50 z-10">
+            <i data-lucide="table-properties" class="w-10 h-10 mb-3 text-slate-300"></i>
+            <p data-i18n-soft="qxSelectAnIfcClass" class="text-sm font-medium text-slate-500">Select an IFC Class and
+              Property Set to view data</p>
+          </div>
+
+          <div id="editor-status-bar"
+            class="mt-auto h-6 bg-slate-100 border-t border-slate-300 flex items-center justify-between px-4 shrink-0 z-50 text-[10.5px] font-medium text-slate-600">
+            <div class="flex items-center gap-4">
+              <div id="editor-rules-status" class="hidden text-emerald-600 flex items-center gap-1.5">
+                <i data-lucide="bookmark" class="w-3 h-3"></i> <span data-i18n="qxRulesLoaded"
+                  id="editor-rules-text">Rules loaded</span>
+              </div>
+              <div id="editor-qcheck-status" class="hidden text-blue-600 flex items-center gap-1.5">
+                <i data-lucide="circle-check" class="w-3 h-3"></i> <span data-i18n="qxQcheckLoaded"
+                  id="editor-qcheck-text">QCheck
+                  loaded</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-4">
+              <div id="editor-selection-status" class="hidden flex items-center gap-1">
+                <span data-i18n="qxSelected">Selected:</span> <span id="editor-sel-x"
+                  class="text-accent font-bold">0</span> / <span id="editor-sel-y">0</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- ============== /ATTRIBUTES EXPLORER ============== -->
+
+        <!-- ============== EXTERNAL DATA (nav-external) ==============
+             Panel built by js/webifc/ext-panel.js into #ext-panel-mount.
+             Wired by js/webifc/ext-boot.js. Class ext-dock: docked under the 3D viewer. -->
+        <div id="externalSection" data-viewer-theme data-viewer-data-theme
+          class="hidden flex-col flex-1 w-full bg-slate-100 relative min-h-0 border-t border-slate-200">
+          <div id="ext-dock-resizer"></div>
+          <div id="ext-panel-mount" class="flex-1 min-h-0 w-full flex flex-col"></div>
+        </div>
+        <!-- ============== /EXTERNAL DATA ============== -->
+
+        <!-- ============== ISSUE MANAGEMENT (nav-issues) ==============
+             Board from js/webifc/coo-bcf-board.js, loaded on first open by coo-boot.js. -->
+        <div id="issuesSection" data-viewer-theme data-viewer-data-theme data-viewer-coordination-theme
+          class="hidden flex-col flex-1 w-full bg-slate-50 relative min-h-0 border-t border-slate-200"></div>
+        <!-- ============== /ISSUE MANAGEMENT ============== -->
+
+        <!-- ============== MODEL COORDINATION (nav-clash) ==============
+             Clash panel from js/webifc/cls-panel.js, loaded on first open by coo-boot.js. -->
+        <div id="clashSection" data-viewer-theme data-viewer-data-theme data-viewer-coordination-theme
+          class="hidden flex-col flex-1 w-full bg-slate-50 relative min-h-0 border-t border-slate-200"></div>
+        <!-- ============== /MODEL COORDINATION ============== -->
+
+        <!-- ============== MODEL RELATIONSHIPS (nav-rel) ==============
+             Panel from js/webifc/rel-panel.js, loaded on first open by coo-boot.js. -->
+        <div id="relSection" data-viewer-theme data-viewer-data-theme data-viewer-coordination-theme
+          class="hidden flex-col flex-1 w-full bg-slate-50 relative min-h-0 border-t border-slate-200"></div>
+        <!-- ============== /MODEL RELATIONSHIPS ============== -->
+
+        <!-- Dashboard loader pill -->
+        <div id="dashboard-loader"
+          class="fixed bottom-6 left-6 z-[100] bg-slate-900 text-white text-[13px] font-semibold px-4 py-3 rounded shadow-lg hidden items-center gap-3 transition-opacity border border-slate-700">
+          <i data-lucide="loader-2" class="w-4 h-4 animate-spin text-blue-300"></i>
+          <span data-i18n-soft="genRunningGlobalInspection" id="dashboard-loader-text">Running Global
+            Inspection...</span>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- ============== PAGE SCRIPTS ==============
+       Order: 1 site shell (classic, inline) · 2 file-pick unlock (classic, inline)
+       · 3 viewer-boot.js (module) · 4 main.js (module). Modules run after the
+       classic scripts and in this order. -->
+  <!-- 1. Site shell: dictionaries, navigation and footer injection, language, sidebar -->
+  <script>
+    // Dictionaries:
+    //   EN_PAGE   English, frozen at load (head). common.js falls back to it
+    //             for any key the chosen language lacks.
+    //   BASE_PAGE what the viewer modules read (their local t() helpers):
+    //             the current language laid over English. Refreshed every
+    //             time common.js applies a language.
+    // New code uses window.t(key, fallback, vars) from common.js.
+    window.BASE_PAGE = { ...(window.EN_PAGE || {}) };
+    window.updateToolDynamicUI = function () {
+      window.BASE_PAGE = { ...(window.EN_PAGE || {}), ...(window.PAGE_I18N || {}) };
+    };
+
+    function bootApp() {
+      if (typeof autoDetectLanguage === 'function') autoDetectLanguage();
+
+      if (typeof window.injectUI === 'function') {
+        window.injectUI({
+          showNav: true,
+          transparentNav: false,
+          showSignIn: false,
+          showCategories: true,
+          showNews: false,
+          showHelp: true,
+          showFooter: false,
+          showFooterLinks: false,
+        });
+      }
+
+      if (typeof window.injectCookieBanner === 'function') {
+        window.injectCookieBanner();
+      }
+
+      if (typeof window.loadLanguage === 'function') {
+        const lang = (typeof currentLang !== 'undefined') ? currentLang : 'en';
+        window.loadLanguage(lang, window.pageScriptPrefix);
+      }
+
+      if (window.lucide && window.lucide.createIcons) window.lucide.createIcons();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', bootApp);
+    } else {
+      bootApp();
+    }
+
+    // ---- Sidebar expand/collapse (ported from old) ----
+    document.addEventListener('DOMContentLoaded', () => {
+      const appSidebar = document.getElementById('app-sidebar');
+      const sidebarToggle = document.getElementById('sidebar-toggle');
+      const toggleWrapper = document.getElementById('sidebar-toggle-icon-wrapper');
+      const sidebarTexts = document.querySelectorAll('.sidebar-text');
+      let isSidebarExpanded = false;
+      document.documentElement.style.setProperty('--app-sidebar-w', '72px');
+
+      if (sidebarToggle) {
+        sidebarToggle.addEventListener('click', () => {
+          isSidebarExpanded = !isSidebarExpanded;
+          if (isSidebarExpanded) {
+            appSidebar.classList.replace('w-[72px]', 'w-64');
+            toggleWrapper.innerHTML = '<i data-lucide="chevron-left" class="w-5 h-5"></i>';
+            sidebarTexts.forEach(t => t.classList.replace('opacity-0', 'opacity-100'));
+            document.documentElement.style.setProperty('--app-sidebar-w', '256px');
+          } else {
+            appSidebar.classList.replace('w-64', 'w-[72px]');
+            toggleWrapper.innerHTML = '<i data-lucide="chevron-right" class="w-5 h-5"></i>';
+            sidebarTexts.forEach(t => t.classList.replace('opacity-100', 'opacity-0'));
+            document.documentElement.style.setProperty('--app-sidebar-w', '72px');
+          }
+          if (window.lucide) window.lucide.createIcons();
+        });
+      }
+    });
+
+    // Keep sidebar tab "active" state mutually exclusive across ALL tabs
+    (function () {
+      const sidebar = document.getElementById('app-sidebar');
+      if (!sidebar) return;
+      sidebar.addEventListener('click', (e) => {
+        const btn = e.target.closest('.tab-btn');
+        if (!btn || btn.disabled || btn.id === 'sidebar-toggle' || btn.id === 'tablet-mode-toggle' || !sidebar.contains(btn)) return;
+        sidebar.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    })();
+  </script>
+
+  <!-- 2. File-pick unlock: shared by the file picker and the main.js drag-and-drop path -->
+  <script>
+    // Enables the sidebar/setup buttons for a selected IFC file. Shared by
+    // the file-picker path (previewIfcFileSelection) and the drag-and-drop
+    // path (main.js dispatchFileSelection), which bypasses the file input.
+    window.__unlockNavForIfc = function (file) {
+      if (!file) return;
+      window.__pendingIfcFile = file;
+
+      const name = document.getElementById('ifc-file-name');
+      const status = document.getElementById('ifc-loader-status');
+      const openViewer = document.getElementById('open-viewer-btn');
+      const openExplorer = document.getElementById('open-explorer-btn');
+      const navViewer = document.getElementById('nav-viewer');
+      const navQuality = document.getElementById('nav-quality');
+      const navExplorer = document.getElementById('nav-explorer');
+      const navExternal = document.getElementById('nav-external');
+      const navIssues = document.getElementById('nav-issues');
+      const navClash = document.getElementById('nav-clash');
+      const navRel = document.getElementById('nav-rel');
+
+      if (name) {
+        name.textContent = file.name;
+        name.classList.remove('text-slate-500');
+        name.classList.add('text-blue-600', 'font-bold');
+      }
+      if (status) status.textContent = 'IFC selected - loading viewer';
+      [openViewer, openExplorer, navViewer, navQuality, navExplorer, navExternal, navIssues, navClash, navRel].forEach((button) => {
+        if (!button) return;
+        if (button.dataset.unavailable) return; // feature failed to start: stays disabled, its title says why
+        button.disabled = false;
+        button.removeAttribute('disabled');
+        button.removeAttribute('title');
+      });
+      const btnIntegrity = document.getElementById('btnRunIntegrity');
+      if (btnIntegrity) { btnIntegrity.disabled = false; btnIntegrity.removeAttribute('disabled'); }
+
+      if (window.log) window.log('IFC selected: ' + file.name);
+    };
+
+    window.previewIfcFileSelection = function (input) {
+      const file = input && input.files && input.files[0];
+      if (!file) return;
+      window.__unlockNavForIfc(file);
+
+      if (window.handleIfcFileInput) window.handleIfcFileInput(input);
+      else window.dispatchEvent(new CustomEvent('ifc-file-selected', { detail: file }));
+    };
+  </script>
+
+  <!-- 3. Page start-up coordinator: starts the feature controllers. Must stay before main.js. -->
+  <script type="module" src="../js/webifc/viewer-boot.js"></script>
+
+  <!-- 4. 3D engine and viewer (Vite-bundled, runs after the CDN libraries are present) -->
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>

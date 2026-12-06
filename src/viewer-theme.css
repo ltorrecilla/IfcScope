@@ -1,0 +1,494 @@
+/* IFC Viewer theme, phases 1–5: shell, viewer, data, coordination and exports.
+ * Scope generated utility markup to migrated roots. Do not remap the engine's
+ * --text-main / --bg-surface tokens outside explicitly marked viewer controls.
+ * Screen-only rules preserve light print colors and exported content.
+ */
+@media screen {
+  html.ifc-viewer-app.dark {
+    --viewer-ui-canvas: #171717;
+    --viewer-ui-surface: #262626;
+    --viewer-ui-hover: #404040;
+    --viewer-ui-border: #404040;
+    --viewer-ui-control-border: #525252;
+    --viewer-ui-text: #f5f5f5;
+    --viewer-ui-secondary: #d4d4d4;
+    --viewer-ui-muted: #a3a3a3;
+    --viewer-ui-accent: #60a5fa;
+    --viewer-ui-selected: #93c5fd;
+    --viewer-ui-selection: rgba(59, 130, 246, .16);
+  }
+
+  html.ifc-viewer-app.dark body { background: var(--viewer-ui-canvas); }
+  /* Remaining sections retain light native controls during this staged rollout. */
+  html.ifc-viewer-app.dark #app-container { color-scheme: light; }
+  html.ifc-viewer-app.dark :is(#top-intro-section, #app-sidebar) {
+    color-scheme: dark;
+    color: var(--viewer-ui-text);
+  }
+  html.ifc-viewer-app.dark #app-sidebar {
+    background: var(--viewer-ui-surface);
+    border-color: var(--viewer-ui-border);
+    box-shadow: none;
+  }
+  html.ifc-viewer-app.dark #app-sidebar :is(.border-slate-200, .border-white) {
+    border-color: var(--viewer-ui-border);
+  }
+  html.ifc-viewer-app.dark #app-sidebar .text-slate-900 { color: var(--viewer-ui-text); }
+  html.ifc-viewer-app.dark #app-sidebar .text-blue-600 { color: var(--viewer-ui-accent); }
+  html.ifc-viewer-app.dark #app-sidebar .tab-btn { color: var(--viewer-ui-secondary); }
+  html.ifc-viewer-app.dark #app-sidebar .tab-btn:hover:not(:disabled) {
+    color: var(--viewer-ui-text);
+    background: var(--viewer-ui-hover);
+  }
+  html.ifc-viewer-app.dark #app-sidebar .tab-btn:hover:not(:disabled) svg { color: inherit; }
+  html.ifc-viewer-app.dark #app-sidebar .tab-btn:disabled { color: var(--viewer-ui-muted); opacity: .65; }
+  html.ifc-viewer-app.dark #app-sidebar .tab-btn.active,
+  html.ifc-viewer-app.dark #tablet-mode-toggle[aria-pressed="true"] {
+    background: var(--viewer-ui-selection);
+    color: var(--viewer-ui-selected);
+  }
+  html.ifc-viewer-app.dark #app-sidebar .tab-btn.active { box-shadow: inset 3px 0 0 var(--viewer-ui-accent); }
+  html.ifc-viewer-app.dark #sidebar-toggle { color: var(--viewer-ui-secondary); background: var(--viewer-ui-surface); }
+  html.ifc-viewer-app.dark #sidebar-toggle:hover { color: var(--viewer-ui-text); background: var(--viewer-ui-hover); }
+
+  html.ifc-viewer-app :is(#app-sidebar, #top-intro-section) :is(button, input, select, summary):focus-visible {
+    outline: 2px solid #3b82f6;
+    outline-offset: 2px;
+  }
+  html.ifc-viewer-app #app-sidebar button:focus-visible { outline-offset: -3px; }
+  html.ifc-viewer-app body > nav :is(button, a):focus-visible {
+    outline: 2px solid #3b82f6;
+    outline-offset: -2px;
+  }
+  html.ifc-viewer-app #desktop-nav > .group:focus-within > .absolute {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+  /* Lucide refreshes replace SVG nodes during clicks; the button owns the hit. */
+  html.ifc-viewer-app .theme-toggle > * { pointer-events: none; }
+
+  html.ifc-viewer-app.dark #top-intro-section { background: var(--viewer-ui-canvas); }
+  html.ifc-viewer-app.dark #top-intro-section :is(.bg-white, .bg-slate-50, .bg-slate-50\/50, .bg-slate-50\/40) {
+    background-color: var(--viewer-ui-surface);
+  }
+  html.ifc-viewer-app.dark #top-intro-section > .bg-white { background-color: var(--viewer-ui-canvas); }
+  html.ifc-viewer-app.dark #top-intro-section .bg-slate-100 { background-color: var(--viewer-ui-hover); }
+  html.ifc-viewer-app.dark #top-intro-section :is(.border-slate-100, .border-slate-200, .border-slate-200\/60) {
+    border-color: var(--viewer-ui-border);
+  }
+  html.ifc-viewer-app.dark #top-intro-section .border-slate-300 { border-color: var(--viewer-ui-control-border); }
+  html.ifc-viewer-app.dark #top-intro-section .divide-slate-100 > :not([hidden]) ~ :not([hidden]) {
+    border-color: var(--viewer-ui-border);
+  }
+  html.ifc-viewer-app.dark #top-intro-section .text-slate-900 { color: #fafafa; }
+  html.ifc-viewer-app.dark #top-intro-section .text-slate-800 { color: #e5e5e5; }
+  html.ifc-viewer-app.dark #top-intro-section .text-slate-700 { color: var(--viewer-ui-secondary); }
+  html.ifc-viewer-app.dark #top-intro-section :is(.text-slate-600, .text-slate-500, .text-slate-400, .text-slate-300) {
+    color: var(--viewer-ui-muted);
+  }
+  html.ifc-viewer-app.dark #top-intro-section :is(.text-blue-500, .text-blue-600) { color: var(--viewer-ui-accent); }
+  html.ifc-viewer-app.dark #top-intro-section .text-blue-700 { color: var(--viewer-ui-selected); }
+  html.ifc-viewer-app.dark #top-intro-section .text-emerald-600 { color: #6ee7b7; }
+  html.ifc-viewer-app.dark #top-intro-section :is(.text-red-500, .text-red-600, .text-red-700) { color: #fca5a5; }
+  html.ifc-viewer-app.dark #top-intro-section :is(.text-amber-600, .text-amber-700) { color: #fcd34d; }
+  html.ifc-viewer-app.dark #top-intro-section .shadow-sm { box-shadow: none; }
+
+  html.ifc-viewer-app.dark #top-intro-section :is(input:not([type="file"]), select) {
+    color: var(--viewer-ui-text);
+    background-color: var(--viewer-ui-surface);
+  }
+  html.ifc-viewer-app.dark #top-intro-section input::placeholder { color: var(--viewer-ui-muted); opacity: 1; }
+  html.ifc-viewer-app.dark #top-intro-section input:focus { border-color: var(--viewer-ui-accent); }
+  html.ifc-viewer-app.dark #top-intro-section :is(.hover\:bg-slate-50, .hover\:bg-slate-100):hover:not(:disabled),
+  html.ifc-viewer-app.dark #top-intro-section .focus\:bg-white:focus {
+    background-color: var(--viewer-ui-hover);
+  }
+  html.ifc-viewer-app.dark #top-intro-section :is(.hover\:text-slate-700, .hover\:text-slate-800):hover:not(:disabled) {
+    color: var(--viewer-ui-text);
+  }
+  html.ifc-viewer-app.dark #top-intro-section :is(.hover\:text-blue-600, .hover\:text-blue-700):hover:not(:disabled) {
+    color: var(--viewer-ui-selected);
+  }
+  html.ifc-viewer-app.dark #top-intro-section :is(.hover\:bg-blue-50, .hover\:bg-blue-50\/30):hover:not(:disabled) {
+    background-color: var(--viewer-ui-selection);
+  }
+  html.ifc-viewer-app.dark #top-intro-section .hover\:bg-red-50:hover:not(:disabled) { background-color: rgba(239, 68, 68, .15); }
+  html.ifc-viewer-app.dark #top-intro-section :is(.hover\:text-red-500, .hover\:text-red-600, .hover\:text-red-700):hover:not(:disabled) { color: #fca5a5; }
+  html.ifc-viewer-app.dark #drop-zone-ifc.dragover {
+    border-color: var(--viewer-ui-accent) !important;
+    background: var(--viewer-ui-selection) !important;
+  }
+  html.ifc-viewer-app.dark #drop-mode-toggle .bg-white {
+    background: var(--viewer-ui-selection);
+    color: var(--viewer-ui-selected);
+  }
+  html.ifc-viewer-app.dark #top-intro-section .bg-slate-900 { background: #2563eb; }
+  html.ifc-viewer-app.dark #top-intro-section .bg-slate-900:hover:not(:disabled) { background: #1d4ed8; }
+  html.ifc-viewer-app.dark #top-intro-section button:disabled {
+    color: var(--viewer-ui-muted);
+    background: var(--viewer-ui-hover);
+    border-color: var(--viewer-ui-control-border);
+    opacity: 1;
+  }
+
+  /* Keep Help and theme adjacent in the compact header as well. The shared
+     controller's separate mobile button is redundant on this viewer. */
+  @media (max-width: 767px) {
+    html.ifc-viewer-app body > nav .hidden:has(> #dynamic-help-btn) { display: flex; gap: 4px; margin-left: auto; }
+    html.ifc-viewer-app body > nav :has(> #dynamic-help-btn) > .theme-toggle { display: inline-flex; }
+    html.ifc-viewer-app body > nav > div > .theme-toggle { display: none; }
+    html.ifc-viewer-app #dynamic-help-btn { margin-right: 0; }
+    html.ifc-viewer-app body > nav > div { padding-left: 12px; padding-right: 12px; }
+    html.ifc-viewer-app #top-intro-section { min-width: 0; width: 100%; }
+    html.ifc-viewer-app #top-intro-section > .bg-white { padding-left: 0; padding-right: 0; }
+    html.ifc-viewer-app #top-intro-section .grid { min-width: 0; }
+    html.ifc-viewer-app #top-intro-section .grid-cols-1 > div { min-width: 0; }
+    html.ifc-viewer-app #top-intro-section .grid.p-6 { padding: 16px; }
+    html.ifc-viewer-app #top-intro-section :has(> #drop-mode-toggle) { flex-wrap: wrap; gap: 8px; }
+    html.ifc-viewer-app #drop-mode-toggle { flex-shrink: 0; }
+    html.ifc-viewer-app #drop-mode-toggle > button { padding-left: 8px; padding-right: 8px; }
+    html.ifc-viewer-app #drop-mode-desc { flex-basis: 100%; }
+    html.ifc-viewer-app #drop-zone-ifc .flex.text-sm { flex-wrap: wrap; gap: 4px; }
+    html.ifc-viewer-app #file-picker-btn { white-space: nowrap; }
+    html.ifc-viewer-app #ui-drop-ifc-or { padding-left: 0; }
+  }
+}
+
+/* Phase 2: markers survive panel reparenting and className replacements.
+ * Never put this marker on the scene container: phase 3/4 docks also live
+ * there. Color swatches, geometry, axis colors and canvas pixels are data.
+ */
+@media screen {
+  html.ifc-viewer-app.dark :is([data-viewer-theme], .tablet-toolbar, .tablet-tools-sheet, .tablet-tool-hint) {
+    color-scheme: dark;
+    color: var(--viewer-ui-text);
+    --bg-surface: var(--viewer-ui-surface);
+    --bg-subtle: var(--viewer-ui-hover);
+    --border-light: var(--viewer-ui-border);
+    --border-mid: var(--viewer-ui-control-border);
+    --text-main: var(--viewer-ui-text);
+    --text-muted: var(--viewer-ui-muted);
+    --color-accent: var(--viewer-ui-accent);
+    --color-accent-hover: var(--viewer-ui-selected);
+    --color-accent-light: var(--viewer-ui-selection);
+    --color-accent-lighter: var(--viewer-ui-selection);
+    --color-accent-lighthov: #3b82f6;
+    --viewer-measure-total-bg: rgba(23, 23, 23, .96);
+  }
+  html.ifc-viewer-app.dark :is(#prop-popup, #classifier-popup, #settings-popup, #tree-inspector-section,
+    .viewer-controls, .viewer-gizmo-cluster, #viewer-context-menu, [data-viewer-theme].fixed) {
+    background-color: var(--viewer-ui-surface);
+    border-color: var(--viewer-ui-border);
+  }
+  html.ifc-viewer-app.dark :is(#viewer-loading, #viewer-topbar, #viewer-bg-activity) {
+    background: rgba(38, 38, 38, .96);
+    border-color: var(--viewer-ui-border);
+  }
+  html.ifc-viewer-app.dark #viewer-progress-container { background: var(--viewer-ui-hover); }
+  html.ifc-viewer-app.dark #dimension-labels .dimension-label {
+    background: rgba(38, 38, 38, .96);
+    color: var(--viewer-ui-text);
+    border-top-color: var(--viewer-ui-control-border);
+    border-right-color: var(--viewer-ui-control-border);
+    border-bottom-color: var(--viewer-ui-control-border);
+  }
+
+  /* Utility compatibility is limited to viewer UI roots, including generated
+     settings lists and the body-mounted checklist. No global color rewrites. */
+  html.ifc-viewer-app.dark [data-viewer-theme] :is(.bg-white, .bg-slate-50, .bg-slate-50\/50) { background-color: var(--viewer-ui-surface); }
+  html.ifc-viewer-app.dark [data-viewer-theme] :is(.bg-slate-100, .bg-slate-200) { background-color: var(--viewer-ui-hover); }
+  html.ifc-viewer-app.dark [data-viewer-theme] :is(.bg-blue-50, .bg-blue-100, .bg-accent-light, .bg-accent-lighter) { background-color: var(--viewer-ui-selection); }
+  html.ifc-viewer-app.dark [data-viewer-theme] :is(.border-slate-100, .border-slate-200) { border-color: var(--viewer-ui-border); }
+  html.ifc-viewer-app.dark [data-viewer-theme] .border-slate-300 { border-color: var(--viewer-ui-control-border); }
+  html.ifc-viewer-app.dark [data-viewer-theme] :is(.border-blue-200, .border-blue-300) { border-color: #3b82f6; }
+  html.ifc-viewer-app.dark [data-viewer-theme] :is(.text-slate-900, .text-slate-800) { color: var(--viewer-ui-text); }
+  html.ifc-viewer-app.dark [data-viewer-theme] .text-slate-700 { color: var(--viewer-ui-secondary); }
+  html.ifc-viewer-app.dark [data-viewer-theme] :is(.text-slate-600, .text-slate-500, .text-slate-400, .text-slate-300) { color: var(--viewer-ui-muted); }
+  html.ifc-viewer-app.dark [data-viewer-theme] :is(.text-blue-500, .text-blue-600, .text-accent) { color: var(--viewer-ui-accent); }
+  html.ifc-viewer-app.dark [data-viewer-theme] .text-blue-700 { color: var(--viewer-ui-selected); }
+  html.ifc-viewer-app.dark [data-viewer-theme] :is(.text-red-500, .text-red-600, .text-red-700) { color: #fca5a5; }
+  html.ifc-viewer-app.dark [data-viewer-theme] :is(.text-emerald-600, .text-green-600) { color: #6ee7b7; }
+  html.ifc-viewer-app.dark [data-viewer-theme] :is(.text-amber-600, .text-amber-700, .text-amber-800, .text-amber-900) { color: #fcd34d; }
+  html.ifc-viewer-app.dark [data-viewer-theme] :is(.bg-amber-50, .bg-amber-100),
+  html.ifc-viewer-app.dark #far-models-notice { background-color: #3b301c; color: #fcd34d; border-color: #a16207; }
+  html.ifc-viewer-app.dark [data-viewer-theme] .hover\:bg-slate-50:hover:not(:disabled),
+  html.ifc-viewer-app.dark [data-viewer-theme] .hover\:bg-slate-100:hover:not(:disabled) { background-color: var(--viewer-ui-hover); }
+  html.ifc-viewer-app.dark [data-viewer-theme] :is(.hover\:bg-blue-50, .hover\:bg-accent-lighter):hover:not(:disabled) { background-color: var(--viewer-ui-selection); }
+  html.ifc-viewer-app.dark [data-viewer-theme] .hover\:bg-red-50:hover:not(:disabled) { background-color: rgba(239, 68, 68, .15); }
+  html.ifc-viewer-app.dark [data-viewer-theme] :is(.hover\:text-slate-700, .hover\:text-slate-900):hover:not(:disabled) { color: var(--viewer-ui-text); }
+  html.ifc-viewer-app.dark [data-viewer-theme] :is(.hover\:text-blue-600, .hover\:text-blue-700):hover:not(:disabled) { color: var(--viewer-ui-selected); }
+  html.ifc-viewer-app.dark [data-viewer-theme] .hover\:text-red-600:hover:not(:disabled) { color: #fca5a5; }
+  html.ifc-viewer-app.dark [data-viewer-theme] :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]), select) {
+    color: var(--viewer-ui-text);
+    background-color: var(--viewer-ui-surface);
+    border-color: var(--viewer-ui-control-border);
+  }
+  html.ifc-viewer-app.dark [data-viewer-theme] input::placeholder { color: var(--viewer-ui-muted); opacity: 1; }
+  html.ifc-viewer-app.dark [data-viewer-theme] input:is([type="checkbox"], [type="radio"], [type="range"]) { accent-color: #3b82f6; }
+
+  html.ifc-viewer-app.dark [data-viewer-theme] :is(.viewer-btn, .viewer-gizmo-btn, .settings-tabs,
+    .settings-select, .classifier-tabs, .classifier-color-palette, .classifier-model-tag-select,
+    .tree-type, .tree-mode-btn) { background-color: var(--viewer-ui-surface); }
+  html.ifc-viewer-app.dark [data-viewer-theme] :is(.viewer-btn, .viewer-gizmo-btn):hover:not(:disabled) { background-color: var(--viewer-ui-hover); color: var(--viewer-ui-text); }
+  html.ifc-viewer-app.dark [data-viewer-theme] :is(.viewer-btn.active, .viewer-btn[active]) {
+    background: var(--viewer-ui-selection); color: var(--viewer-ui-selected); border-color: #3b82f6;
+  }
+  html.ifc-viewer-app.dark [data-viewer-theme] .viewer-menu-panel,
+  html.ifc-viewer-app.dark [data-viewer-theme] .viewer-menu-panel::after { background: var(--viewer-ui-surface); }
+  html.ifc-viewer-app.dark [data-viewer-theme] :is(.prop-popup-close, .prop-tab, .tree-mode-btn, .tree-toggle) { color: var(--viewer-ui-muted); }
+  html.ifc-viewer-app.dark [data-viewer-theme] :is(.prop-popup-close, .prop-tab, .tree-mode-btn):hover { color: var(--viewer-ui-text); }
+  html.ifc-viewer-app.dark [data-viewer-theme] .prop-tab.active { color: var(--viewer-ui-selected); border-bottom-color: var(--viewer-ui-accent); }
+  html.ifc-viewer-app.dark [data-viewer-theme] :is(.settings-row, .classifier-row, .prop-row) { border-bottom-color: var(--viewer-ui-border); }
+  html.ifc-viewer-app.dark :is(#prop-popup-content, #tree-prop-content) .prop-row { border-bottom-color: var(--viewer-ui-border); }
+  html.ifc-viewer-app.dark [data-viewer-theme] .settings-section-title { background: var(--viewer-ui-hover); }
+  html.ifc-viewer-app.dark [data-viewer-theme] .settings-help-reset { background: var(--viewer-ui-surface); border-color: var(--viewer-ui-control-border); }
+  html.ifc-viewer-app.dark [data-viewer-theme] .settings-help-reset:hover { background: var(--viewer-ui-selection); border-color: var(--viewer-ui-accent); }
+  html.ifc-viewer-app.dark [data-viewer-theme] .settings-check input[type="checkbox"] { background-color: var(--viewer-ui-surface); border-color: var(--viewer-ui-muted); }
+  html.ifc-viewer-app.dark [data-viewer-theme] .settings-check input[type="checkbox"]:checked { background-color: #2563eb; border-color: #60a5fa; }
+  html.ifc-viewer-app.dark [data-viewer-theme] .settings-swatch.selected { border-color: var(--viewer-ui-selected); box-shadow: 0 0 0 2px #262626 inset, 0 0 0 1px #93c5fd; }
+  html.ifc-viewer-app.dark [data-viewer-theme] .classifier-color-option.selected { box-shadow: 0 0 0 2px #93c5fd; }
+  html.ifc-viewer-app.dark [data-viewer-theme] .tree-mode-btn.active { color: #fff; background: #2563eb; border-color: #3b82f6; }
+  html.ifc-viewer-app.dark [data-viewer-theme] :is(.tree-row.selected .tree-type, #tree-prop-content .prop-meta, #tree-prop-content .prop-section-body) { background: var(--viewer-ui-surface); }
+  html.ifc-viewer-app.dark [data-viewer-theme] #tree-prop-content .prop-section-title { background: var(--viewer-ui-hover); border-color: var(--viewer-ui-control-border); }
+  html.ifc-viewer-app.dark [data-viewer-theme] #tree-prop-content .prop-section-title::before { color: var(--viewer-ui-secondary); }
+  html.ifc-viewer-app.dark [data-viewer-theme] .tree-row.tree-match .tree-name { background: #713f12; color: #fef08a; }
+  html.ifc-viewer-app.dark #viewer-context-menu button:disabled { color: var(--viewer-ui-muted); opacity: .65; }
+
+  html.ifc-viewer-app.dark :is(.tablet-toolbar, .tablet-tools-sheet, .tablet-toolbar-button, .tablet-close, .tablet-action) {
+    background: var(--viewer-ui-surface); color: var(--viewer-ui-secondary); border-color: var(--viewer-ui-border);
+  }
+  html.ifc-viewer-app.dark .tablet-sheet-header { border-color: var(--viewer-ui-border); }
+  html.ifc-viewer-app.dark :is(.tablet-toolbar-button, .tablet-action):hover:not(:disabled) { background: var(--viewer-ui-hover); }
+  html.ifc-viewer-app.dark :is(.tablet-toolbar-button, .tablet-action)[aria-pressed="true"] {
+    background: var(--viewer-ui-selection); color: var(--viewer-ui-selected); border-color: #3b82f6;
+  }
+  html.ifc-viewer-app.dark .tablet-close { color: var(--viewer-ui-selected); }
+  html.ifc-viewer-app.dark .tablet-tool-hint { background: #1c2d46; border-color: #3b82f6; color: #bfdbfe; }
+  html.ifc-viewer-app.dark :is(.tablet-toolbar-button, .tablet-action):disabled { color: var(--viewer-ui-muted); opacity: .55; }
+
+  html.ifc-viewer-app :is([data-viewer-theme], .tablet-toolbar, .tablet-tools-sheet, .tablet-tool-hint) :is(button, input, select, summary):focus-visible {
+    outline: 2px solid #3b82f6; outline-offset: -2px;
+  }
+}
+
+/* Phase 3: data panels and their owned floating UI. Values stay screen-only;
+ * inline validation uses these variables with the original light fallbacks.
+ * Opaque frozen cells keep scrolled content from showing through. */
+@media screen {
+  html.ifc-viewer-app.dark [data-viewer-data-theme] {
+    --viewer-data-surface: #262626;
+    --viewer-data-inset: #404040;
+    --viewer-data-border: #525252;
+    --viewer-data-secondary: #d4d4d4;
+    --viewer-data-muted: #a3a3a3;
+    --viewer-data-error: #fca5a5;
+    --viewer-data-warning: #fcd34d;
+    --viewer-data-invalid: #542929;
+    --viewer-data-qc-error: #233b5b;
+    --viewer-data-qc-warn: #493b20;
+    --viewer-data-qc-info: #203d49;
+  }
+  html.ifc-viewer-app.dark :is(#quality-report-section, #compact-toolbar, #editorSection, #externalSection, #ext-dock-top, .qcp-hf-pop) {
+    background: var(--viewer-ui-surface); color: var(--viewer-ui-text); border-color: var(--viewer-ui-border);
+  }
+  /* The backdrop must stay translucent, unlike a floating checklist. */
+  html.ifc-viewer-app.dark [data-viewer-data-theme].fixed.inset-0 { background: rgba(0, 0, 0, .55); }
+  html.ifc-viewer-app.dark #quality-report-section { background: #171717; }
+  html.ifc-viewer-app.dark [data-viewer-data-theme] .border-white { border-color: #404040; }
+  html.ifc-viewer-app.dark [data-viewer-data-theme] :is(.text-slate-800\/40, .text-blue-900\/40) { color: #a3a3a3; }
+  html.ifc-viewer-app.dark [data-viewer-data-theme] .bg-slate-900 { background-color: #2563eb; }
+  html.ifc-viewer-app.dark [data-viewer-data-theme] .bg-slate-900:hover:not(:disabled) { background-color: #1d4ed8; }
+  html.ifc-viewer-app.dark [data-viewer-data-theme] .bg-accent { background-color: #2563eb; }
+  html.ifc-viewer-app.dark [data-viewer-data-theme] .bg-accent.text-white { color: #fff; }
+  html.ifc-viewer-app.dark #btnRunGlobalInspection:disabled {
+    background-color: var(--viewer-data-inset);
+    color: var(--viewer-data-secondary);
+    border-color: var(--viewer-data-border);
+  }
+  html.ifc-viewer-app.dark #quality-report-section p.opacity-50 { opacity: 1; color: #a3a3a3; }
+  html.ifc-viewer-app.dark [data-viewer-data-theme] :is(.bg-slate-300, .bg-gray-100) { background-color: var(--viewer-ui-hover); }
+  html.ifc-viewer-app.dark [data-viewer-data-theme] :is(.text-gray-500, .text-gray-600) { color: var(--viewer-ui-muted); }
+  html.ifc-viewer-app.dark [data-viewer-data-theme] :is(.text-blue-800, .text-blue-900, .text-indigo-600, .text-indigo-700) { color: #93c5fd; }
+  html.ifc-viewer-app.dark [data-viewer-data-theme] :is(.bg-blue-50\/50, .bg-indigo-50, .bg-indigo-100) { background-color: #233b5b; }
+  html.ifc-viewer-app.dark [data-viewer-data-theme] :is(.bg-red-50, .bg-red-100) { background-color: #542929; }
+  html.ifc-viewer-app.dark [data-viewer-data-theme] :is(.border-red-100, .border-red-200) { border-color: #994444; }
+  html.ifc-viewer-app.dark [data-viewer-data-theme] :is(.bg-emerald-50, .bg-green-50) { background-color: #1d4133; }
+  html.ifc-viewer-app.dark [data-viewer-data-theme] :is(.text-emerald-700, .text-emerald-800, .text-green-700) { color: #6ee7b7; }
+  html.ifc-viewer-app.dark [data-viewer-data-theme] :is(.bg-sky-50, .bg-sky-100) { background-color: #203d49; }
+  html.ifc-viewer-app.dark [data-viewer-data-theme] :is(.text-sky-600, .text-sky-700) { color: #7dd3fc; }
+  html.ifc-viewer-app.dark [data-viewer-data-theme] :is(.border-sky-100, .border-sky-200) { border-color: #38677b; }
+  html.ifc-viewer-app.dark [data-viewer-data-theme] :is(.border-amber-100, .border-amber-200) { border-color: #82652e; }
+  html.ifc-viewer-app.dark [data-viewer-data-theme] textarea { background: #262626; color: #f5f5f5; border-color: #525252; color-scheme: dark; }
+  html.ifc-viewer-app.dark [data-viewer-data-theme] :is(input, textarea)::placeholder { color: #a3a3a3; opacity: 1; }
+
+  html.ifc-viewer-app.dark :is(#tabulator-grid, #externalSection) .tabulator,
+  html.ifc-viewer-app.dark #tabulator-grid.tabulator { background: #262626; border-color: #525252; color: #f5f5f5; }
+  html.ifc-viewer-app.dark :is(#tabulator-grid, #externalSection) :is(.tabulator-header, .tabulator-col) {
+    background: #303030 !important; color: #d4d4d4; border-color: #525252 !important;
+  }
+  html.ifc-viewer-app.dark :is(#tabulator-grid, #externalSection) .tabulator-col.pset-hdr-alt-a { background: #404040 !important; }
+  html.ifc-viewer-app.dark :is(#tabulator-grid, #externalSection) .tabulator .tabulator-header .tabulator-col.tabulator-frozen { background: #303030 !important; }
+  html.ifc-viewer-app.dark :is(#tabulator-grid, #externalSection) .tabulator-col:hover { background: #3a4658 !important; }
+  html.ifc-viewer-app.dark :is(#tabulator-grid, #externalSection) :is(.tabulator-tableholder, .tabulator-table) { background: #171717; }
+  html.ifc-viewer-app.dark :is(#tabulator-grid, #externalSection) .tabulator-row { background: #262626; }
+  html.ifc-viewer-app.dark :is(#tabulator-grid, #externalSection) .tabulator-row.tabulator-row-even { background: #2d2d2d; }
+  html.ifc-viewer-app.dark :is(#tabulator-grid, #externalSection) .tabulator-row .tabulator-cell { color: #f5f5f5; border-color: #404040; }
+  html.ifc-viewer-app.dark :is(#tabulator-grid, #externalSection) .tabulator-row .tabulator-cell.tabulator-frozen { background: #262626; }
+  html.ifc-viewer-app.dark :is(#tabulator-grid, #externalSection) .tabulator-row.tabulator-row-even .tabulator-cell.tabulator-frozen { background: #2d2d2d; }
+  html.ifc-viewer-app.dark :is(#tabulator-grid, #externalSection) .tabulator-row:hover,
+  html.ifc-viewer-app.dark :is(#tabulator-grid, #externalSection) .tabulator-row:hover .tabulator-cell.tabulator-frozen { background: #383838 !important; }
+  html.ifc-viewer-app.dark :is(#tabulator-grid, #externalSection) .tabulator-row .tabulator-cell.ext-col-writable { background: #493b20; }
+  html.ifc-viewer-app.dark #externalSection .tabulator-row.ext-row-orphan .tabulator-cell { background: #542929 !important; color: #fecaca; }
+  html.ifc-viewer-app.dark :is(#tabulator-grid, #externalSection) .tabulator-row:is(.qcp-row-selected, .qcp-fill-preview) .tabulator-cell { background: #283f60 !important; }
+  html.ifc-viewer-app.dark #tabulator-grid .tabulator-cell.qcp-cell-invalid { background-color: var(--viewer-data-invalid) !important; }
+  html.ifc-viewer-app.dark #tabulator-grid .tabulator-cell.qcp-cell-qc-error { background-color: var(--viewer-data-qc-error) !important; }
+  html.ifc-viewer-app.dark #tabulator-grid .tabulator-cell.qcp-cell-qc-warn { background-color: var(--viewer-data-qc-warn) !important; }
+  html.ifc-viewer-app.dark #tabulator-grid .tabulator-cell.qcp-cell-qc-info { background-color: var(--viewer-data-qc-info) !important; }
+  html.ifc-viewer-app.dark :is(#tabulator-grid, #externalSection) .tabulator-cell.tabulator-editing input { background: #262626; color: #f5f5f5; outline-color: #60a5fa; }
+  html.ifc-viewer-app.dark :is(#tabulator-grid, #externalSection) :is(.qcp-hf-icon, .ext-hf-sub) { color: #a3a3a3; }
+  html.ifc-viewer-app.dark :is(#tabulator-grid, #externalSection) .qcp-hf-icon:hover { background: #404040; color: #f5f5f5; }
+  html.ifc-viewer-app.dark :is(#tabulator-grid, #externalSection) .qcp-hf-icon.qcp-hf-active { background: #283f60; color: #93c5fd; }
+  html.ifc-viewer-app.dark #externalSection .ext-hf-formula { background: #493b20; color: #fde68a; }
+  html.ifc-viewer-app.dark .qcp-hf-pop :is(.qcp-hf-list, .qcp-hf-all, .qcp-hf-search, .qcp-hf-btn) { border-color: #525252; }
+  html.ifc-viewer-app.dark .qcp-hf-pop .qcp-hf-btn:not(.qcp-hf-apply) { background: #262626; color: #f5f5f5; }
+  html.ifc-viewer-app.dark .qcp-hf-pop :is(.qcp-hf-item, .qcp-hf-btn:not(.qcp-hf-apply)):hover { background: #404040; }
+  html.ifc-viewer-app.dark :is(#qcp-dock-resizer, #ext-dock-resizer) { background: #404040; border-color: #525252; }
+  html.ifc-viewer-app.dark :is(#qcp-dock-resizer, #ext-dock-resizer):hover { background: #3b82f6; }
+  html.ifc-viewer-app.dark #quality-report-section .qcp-dash-empty { opacity: 1 !important; color: #a3a3a3; }
+
+  /* Toolbars wrap while the grid keeps its own horizontal scroll. */
+  @media (max-width: 900px) {
+    html.ifc-viewer-app #compact-toolbar > .flex,
+    html.ifc-viewer-app :is(#externalSection, #ext-dock-top) [data-ref="toolbar"] > .flex { flex-wrap: wrap; }
+    html.ifc-viewer-app #compact-toolbar .min-w-\[120px\] { min-width: 100px; }
+    html.ifc-viewer-app [data-viewer-data-theme].fixed.inset-0 > div { max-width: calc(100vw - 24px); }
+    html.ifc-viewer-app [data-viewer-data-theme] [data-body].grid { grid-template-columns: 1fr; overflow: auto; }
+  }
+}
+
+
+/* Phase 4: coordination UI only. BCF imagery, model colors, markers and
+ * export data retain their semantic colors. Shared Hub components inherit
+ * these rules only when mounted in this viewer's marked roots. */
+@media screen {
+  html.ifc-viewer-app.dark [data-viewer-coordination-theme] {
+    background-color: var(--viewer-ui-surface);
+    border-color: var(--viewer-ui-border);
+  }
+  html.ifc-viewer-app.dark :is(#issuesSection, #clashSection, #relSection) { background: #171717; }
+  /* Match the existing fixed-panel selector's ID specificity. */
+  html.ifc-viewer-app.dark :is(#coo-diff-dialog, [data-viewer-coordination-theme].fixed.inset-0) { background: rgba(0, 0, 0, .55); }
+  html.ifc-viewer-app.dark [data-viewer-coordination-theme] :is(.bg-slate-300\/60, .bg-slate-400) { background-color: #525252; }
+  html.ifc-viewer-app.dark [data-viewer-coordination-theme] .border-slate-50 { border-color: #404040; }
+  html.ifc-viewer-app.dark [data-viewer-coordination-theme] :is(.bg-slate-700, .bg-slate-800) { background-color: #2563eb; }
+  html.ifc-viewer-app.dark [data-viewer-coordination-theme] :is(.bg-slate-700, .bg-slate-800, .bg-blue-600).text-white { color: #fff; }
+  html.ifc-viewer-app.dark [data-viewer-coordination-theme] .hover\:bg-slate-800:hover:not(:disabled) { background-color: #1d4ed8; }
+  html.ifc-viewer-app.dark [data-viewer-coordination-theme] .bg-blue-50\/60 { background-color: #233b5b; }
+  html.ifc-viewer-app.dark [data-viewer-coordination-theme] .bg-amber-50\/60 { background-color: #493b20; }
+  html.ifc-viewer-app.dark [data-viewer-coordination-theme] .text-teal-700 { color: #5eead4; }
+  html.ifc-viewer-app.dark [data-viewer-coordination-theme] .border-teal-300 { border-color: #32776d; }
+  html.ifc-viewer-app.dark [data-viewer-coordination-theme] :is(.border-emerald-200, .border-emerald-300) { border-color: #376c52; }
+  html.ifc-viewer-app.dark [data-viewer-coordination-theme] .border-red-300 { border-color: #994444; }
+  html.ifc-viewer-app.dark [data-viewer-coordination-theme] .border-amber-300 { border-color: #82652e; }
+  html.ifc-viewer-app.dark [data-viewer-coordination-theme] .bg-emerald-100 { background-color: #1d4133; }
+  /* Status selects keep the same semantic colors as their badges. */
+  html.ifc-viewer-app.dark [data-viewer-coordination-theme] .bg-violet-100 { background-color: #3d2d52; }
+  html.ifc-viewer-app.dark [data-viewer-coordination-theme] .text-violet-700 { color: #d8b4fe; }
+  html.ifc-viewer-app.dark :is(#issuesSection, #clashSection, #coo-bcf-dock, #cls-nav-dock) select.bg-amber-100:not(:disabled) { background-color: #493b20; color: #fcd34d; }
+  html.ifc-viewer-app.dark :is(#issuesSection, #clashSection, #coo-bcf-dock, #cls-nav-dock) select.bg-emerald-100:not(:disabled) { background-color: #1d4133; color: #6ee7b7; }
+  html.ifc-viewer-app.dark :is(#issuesSection, #clashSection, #coo-bcf-dock, #cls-nav-dock) select.bg-sky-100:not(:disabled) { background-color: #203d49; color: #7dd3fc; }
+  html.ifc-viewer-app.dark :is(#issuesSection, #clashSection, #coo-bcf-dock, #cls-nav-dock) select.bg-violet-100:not(:disabled) { background-color: #3d2d52; color: #d8b4fe; }
+  html.ifc-viewer-app.dark :is(#issuesSection, #clashSection, #coo-bcf-dock, #cls-nav-dock) select:is(.bg-slate-100, .bg-slate-200):not(:disabled) { background-color: #404040; color: #d4d4d4; }
+  html.ifc-viewer-app.dark [data-viewer-coordination-theme] .hover\:bg-teal-50:hover:not(:disabled) { background-color: #1b403b; }
+  html.ifc-viewer-app.dark [data-viewer-coordination-theme] .hover\:bg-emerald-50:hover:not(:disabled) { background-color: #1d4133; }
+  html.ifc-viewer-app.dark [data-viewer-coordination-theme] .hover\:bg-amber-50:hover:not(:disabled) { background-color: #493b20; }
+  html.ifc-viewer-app.dark [data-viewer-coordination-theme] .hover\:text-blue-900:hover:not(:disabled) { color: #bfdbfe; }
+  html.ifc-viewer-app.dark [data-viewer-coordination-theme] .hover\:text-slate-600:hover:not(:disabled) { color: #d4d4d4; }
+  html.ifc-viewer-app.dark [data-viewer-coordination-theme] :is(.hover\:border-slate-200, .hover\:border-slate-400):hover:not(:disabled) { border-color: #a3a3a3; }
+  html.ifc-viewer-app.dark [data-viewer-coordination-theme] :is(.hover\:border-blue-200, .focus\:border-blue-300, .focus\:border-blue-400):is(:hover, :focus):not(:disabled) { border-color: #60a5fa; }
+  html.ifc-viewer-app.dark :is(#issuesSection, #clashSection, #relSection, #coo-bcf-dock, #cls-nav-dock, #coo-pos-dock, #coo-diff-dialog) :is(button, input, select, textarea):disabled {
+    background-color: #404040;
+    color: #d4d4d4;
+    border-color: #525252;
+    opacity: 1;
+  }
+  html.ifc-viewer-app.dark [data-viewer-coordination-theme] :disabled * { color: inherit; }
+  html.ifc-viewer-app.dark [data-viewer-coordination-theme] :is(button, input, select, textarea):focus-visible { outline: 2px solid #60a5fa; outline-offset: 2px; }
+  html.ifc-viewer-app.dark [data-viewer-coordination-theme] [data-chart-timeline] text { fill: #a3a3a3; }
+  html.ifc-viewer-app.dark [data-viewer-coordination-theme] [data-chart-timeline] line { stroke: #525252; }
+
+  /* Zoomed sections retain local table scrolling; controls wrap instead of
+     pushing the page sideways. Docks remain within the available viewport. */
+  @media (max-width: 900px) {
+    html.ifc-viewer-app :is(#issuesSection, #clashSection, #relSection) .flex.items-center.justify-between,
+    html.ifc-viewer-app :is(#issuesSection, #clashSection, #relSection) .flex.items-center.gap-2 { flex-wrap: wrap; }
+    html.ifc-viewer-app :is(#issuesSection, #clashSection, #relSection) .max-w-5xl { padding: 12px; }
+    html.ifc-viewer-app :is(#issuesSection, #clashSection, #relSection) .flex.items-center.justify-between { gap: 8px; }
+    html.ifc-viewer-app :is(#cls-nav-dock, #coo-pos-dock) { max-width: calc(100vw - var(--app-sidebar-w, 72px)); min-width: 0; overflow-y: auto; }
+    html.ifc-viewer-app #cls-nav-dock > .shrink-0 { flex-shrink: 0; }
+    html.ifc-viewer-app #coo-bcf-dock { max-width: calc(100vw - var(--app-sidebar-w, 72px)); min-width: 0; }
+    html.ifc-viewer-app #coo-diff-dialog > div > .flex { flex-wrap: wrap; }
+  }
+  @media (max-width: 600px) {
+    html.ifc-viewer-app #relSection .grid-cols-\[110px_minmax\(0\,1fr\)\] { grid-template-columns: minmax(0, 1fr); }
+    html.ifc-viewer-app #issuesSection :is([data-chart-disc], [data-chart-due], [data-chart-prio], [data-chart-assignee]) button > div {
+      display: grid; grid-template-columns: minmax(0, 1fr) 2.5rem; gap: 4px 8px;
+    }
+    html.ifc-viewer-app #issuesSection :is([data-chart-disc], [data-chart-due], [data-chart-prio], [data-chart-assignee]) button > div > span:first-child {
+      grid-column: 1 / -1; width: auto;
+    }
+  }
+}
+
+
+/* Phase 5: export chrome. Variables have light fallbacks in each module;
+ * drawing palettes and exported content never consume these UI tokens. */
+@media screen {
+  html.ifc-viewer-app.dark :is(.dxf-wizard, .dxf-color-palette-pop, .exp-modal) {
+    color-scheme: dark;
+    --export-surface: #262626;
+    --export-subtle: #303030;
+    --export-inset: #404040;
+    --export-disabled: #404040;
+    --export-border: #404040;
+    --export-control-border: #525252;
+    --export-text: #f5f5f5;
+    --export-secondary: #d4d4d4;
+    --export-muted: #a3a3a3;
+    --export-link: #93c5fd;
+    --export-primary: #2563eb;
+    --export-primary-hover: #1d4ed8;
+    --export-selection: #233b5b;
+    --export-warning-bg: #493b20;
+    --export-warning-text: #fcd34d;
+    --export-warning-border: #82652e;
+    --export-success-bg: #1d4133;
+    --export-success-text: #6ee7b7;
+    --export-error-bg: #542929;
+    --export-error-text: #fca5a5;
+  }
+  html.ifc-viewer-app.dark :is(.dxf-wizard, .exp-modal) { background: rgba(0, 0, 0, .55); }
+  html.ifc-viewer-app.dark :is(.dxf-wizard, .exp-modal) :is(input:not([type="color"]):not([type="checkbox"]):not([type="radio"]), select) {
+    background-color: #262626; color: #f5f5f5; border-color: #525252;
+  }
+  html.ifc-viewer-app.dark :is(.dxf-wizard, .exp-modal) :is(input, button, select):disabled {
+    background-color: #404040; color: #d4d4d4; border-color: #525252; opacity: 1;
+  }
+  html.ifc-viewer-app.dark :is(.dxf-disabled, .exp-disabled, .dxf-paper-config.dxf-disabled) { opacity: 1; color: #a3a3a3; }
+  html.ifc-viewer-app.dark :is(.dxf-wizard, .exp-modal) :is(input, button, select):focus-visible { outline: 2px solid #60a5fa; outline-offset: 2px; }
+  html.ifc-viewer-app.dark .dxf-swatch.selected { border-color: #93c5fd; box-shadow: 0 0 0 2px #262626 inset, 0 0 0 1px #93c5fd; }
+  html.ifc-viewer-app.dark .dxf-class-name-cut { color: #a3a3a3; }
+  html.ifc-viewer-app.dark .dxf-token-btn { background: #262626; color: #d4d4d4; border-color: #525252; }
+  html.ifc-viewer-app.dark .dxf-token-btn:hover { background: #404040; border-color: #60a5fa; }
+  @media (max-width: 640px) {
+    html.ifc-viewer-app :is(.dxf-wizard-header, .dxf-wizard-footer, .dxf-preset-bar, .dxf-preset-actions, .dxf-space-card-head, .exp-footer, .exp-field) { flex-wrap: wrap; gap: 8px; }
+    html.ifc-viewer-app .dxf-wizard-stepper { overflow-x: auto; flex-shrink: 0; }
+    html.ifc-viewer-app :is(.dxf-storey-list, .dxf-class-list) { overflow-x: auto; }
+    html.ifc-viewer-app .dxf-storey-row { min-width: 570px; }
+    html.ifc-viewer-app .dxf-class-row { min-width: 560px; }
+    html.ifc-viewer-app :is(.dxf-space-grid, .dxf-space-grid-3col, .dxf-attr-row, .dxf-format-grid, .dxf-preview-grid, .dxf-paper-row, .dxf-summary-grid) { grid-template-columns: minmax(0, 1fr); }
+    html.ifc-viewer-app :is(.dxf-wizard, .exp-modal) select { max-width: 100%; min-width: 0; }
+    html.ifc-viewer-app .dxf-wizard-body { padding: 12px; }
+  }
+}

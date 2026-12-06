@@ -1,0 +1,17 @@
+node_modules/
+dist/
+dist-ssr/
+*.log
+*.local
+.env
+.env.*
+!.env.example
+js/config.js
+.claude/
+.codex/
+.agents/
+BK/
+js/00_BACKUP/
+.idea/
+.vscode/
+.DS_Store

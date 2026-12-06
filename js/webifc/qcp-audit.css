@@ -1,0 +1,480 @@
+/* ============================================================
+   qcp-audit.css — Audit & QC styles, matched to the PoC look.
+   Lives in js/webifc/. Theme maps Tabulator to liteAECO's visual
+   language (same colors as IFC_Audit_IDS_Tabulator.html).
+   ============================================================ */
+
+.tabulator {
+  background-color: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  font-size: 14px;
+  overflow: hidden;
+  position: relative;
+  text-align: left;
+  -webkit-transform: translateZ(0);
+  -moz-transform: translateZ(0);
+  -ms-transform: translateZ(0);
+  -o-transform: translateZ(0);
+  transform: translateZ(0);
+}
+
+.tabulator .tabulator-header {
+  border-bottom: 1px solid #cbd5e1 !important;
+}
+
+.tabulator .tabulator-header .tabulator-col {
+  background: #f1f5f9;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: .025em;
+  border-right: 1px solid #cbd5e1 !important;
+}
+
+.tabulator .tabulator-header .tabulator-col:hover {
+  background: #eef2ff !important;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: .025em;
+  border-right: 1px solid #cbd5e1 !important;
+}
+
+/* ---------- Tabulator base ---------- */
+#tabulator-grid .tabulator {
+  border: none;
+  background: transparent;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  height: 100%;
+}
+
+#tabulator-grid .tabulator .tabulator-header {
+  background: #f1f5f9;
+  border-bottom: 1px solid #cbd5e1;
+  color: #475569;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .025em;
+}
+
+#tabulator-grid .tabulator .tabulator-header .tabulator-col {
+  background: transparent;
+  border-right: 1px solid #cbd5e1;
+}
+
+#tabulator-grid .tabulator .tabulator-header .tabulator-col .tabulator-col-content {
+  padding: 0 6px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+}
+
+#tabulator-grid .tabulator .tabulator-col .tabulator-col-sorter {
+  display: none;
+}
+
+/* Frozen (sticky) columns */
+#tabulator-grid .tabulator .tabulator-frozen {
+  z-index: 10;
+}
+
+#tabulator-grid .tabulator .tabulator-frozen.tabulator-frozen-left {
+  border-right: none;
+}
+
+/* Rows + cells */
+#tabulator-grid .tabulator .tabulator-tableholder {
+  background: #f8fafc;
+}
+
+#tabulator-grid .tabulator-row {
+  border-bottom: none;
+  background: #ffffff;
+}
+
+#tabulator-grid .tabulator-row.tabulator-row-even {
+  background: #fafafa;
+}
+
+#tabulator-grid .tabulator-row:hover {
+  background: #f8fafc !important;
+}
+
+#tabulator-grid .tabulator-row .tabulator-cell {
+  border-right: none;
+  padding: 0px 0px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  color: #000000;
+}
+
+/* System columns */
+#tabulator-grid .tabulator-cell.qcp-col-hash {
+  font-family: monospace;
+  font-size: 11px;
+  color: #475569;
+  text-align: center;
+}
+
+#tabulator-grid .tabulator-cell.qcp-col-globalid {
+  font-family: monospace;
+  font-size: 11px;
+  color: #475569;
+}
+
+#tabulator-grid .tabulator-cell.qcp-col-name {
+  /* full-row zebra: no per-column background */
+}
+
+#tabulator-grid .tabulator-col.qcp-col-hash-hdr {
+  background: #f1f5f9 !important;
+}
+
+/* Alternating Pset column tints (PoC values) */
+#tabulator-grid .tabulator-cell.pset-alt-a {
+  /* full-row zebra: no per-column background */
+}
+
+#tabulator-grid .tabulator-cell.pset-alt-b {
+  /* full-row zebra: no per-column background */
+}
+
+#tabulator-grid .tabulator-col.pset-hdr-alt-a {
+  background: #e2e8f0 !important;
+}
+
+#tabulator-grid .tabulator-col.pset-hdr-alt-b {
+  background: #f1f5f9 !important;
+}
+
+/* Validation cells (also applied inline by the controller) */
+#tabulator-grid .tabulator-cell.qcp-cell-invalid {
+  background-color: #fee2e2 !important;
+}
+
+#tabulator-grid .tabulator-cell.qcp-cell-qc-error {
+  background-color: #dbeafe !important;
+}
+
+#tabulator-grid .tabulator-cell.qcp-cell-qc-warn {
+  background-color: #fffbeb !important;
+}
+
+#tabulator-grid .tabulator-cell.qcp-cell-qc-info {
+  background-color: #f0f9ff !important;
+}
+
+#tabulator-grid .tabulator-cell.qcp-cell-locked {
+  cursor: not-allowed;
+  font-style: italic;
+  color: #000000;
+}
+
+/* Editing cell */
+#tabulator-grid .tabulator-cell.tabulator-editing input {
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  color: #1e293b;
+  background: #fff;
+  border: none;
+  outline: 1px solid #2563eb;
+  padding: 0px 0px;
+  width: 100%;
+  height: 100%;
+}
+
+/* Hide unused footer */
+#tabulator-grid .tabulator-footer {
+  display: none !important;
+}
+
+/* ---------- Pset multi-select menu ---------- */
+.st_tbPsetMenu label {
+  white-space: nowrap;
+}
+
+/* ---------- thin scrollbars (dashboard lists + menus) ---------- */
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 999px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+/* ---------- active nav parity (in case main.js theme differs) ---------- */
+#nav-quality.active .tab-icon,
+#nav-explorer.active .tab-icon {
+  color: #2563eb;
+}
+
+/* ---------- 3D viewer: docked explorer panel + toggle state ---------- */
+#editorSection.qcp-dock {
+  flex: 0 0 var(--qcp-dock-h, 42vh) !important;
+  height: var(--qcp-dock-h, 42vh) !important;
+  min-height: 160px;
+  max-height: 85vh;
+  border-top: 2px solid #cbd5e1;
+}
+
+/* resize handle (only visible while docked) */
+#qcp-dock-resizer {
+  display: none;
+}
+
+#editorSection.qcp-dock #qcp-dock-resizer {
+  display: block;
+  position: absolute;
+  top: -3px;
+  left: 0;
+  right: 0;
+  height: 8px;
+  cursor: ns-resize;
+  z-index: 80;
+  background: transparent;
+}
+
+#editorSection.qcp-dock #qcp-dock-resizer:hover {
+  background: rgba(79, 70, 229, 0.25);
+}
+
+#qcp-btn-explorer-dock.active,
+#qcp-btn-outliner.active {
+  color: #2563eb;
+  background: #eef2ff;
+}
+
+/* ---------- horizontal + vertical scroll for the grid (esp. docked) ---------- */
+#tabulator-grid .tabulator-tableholder {
+  overflow-x: auto !important;
+  overflow-y: auto !important;
+}
+
+#table-container {
+  overflow: hidden !important;
+}
+
+/* ---------- selected table row (explorer <-> 3D sync) ---------- */
+#tabulator-grid .tabulator-row.qcp-row-selected {
+  box-shadow: inset 4px 0 0 #2563eb;
+}
+
+#tabulator-grid .tabulator-row.qcp-row-selected .tabulator-cell {
+  background-color: #eef2ff !important;
+}
+
+/* ---------- Excel-style per-column header filter ---------- */
+#tabulator-grid .qcp-hf-head {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+}
+
+#tabulator-grid .qcp-hf-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  line-height: 1.2;
+}
+
+#tabulator-grid .qcp-hf-icon {
+  flex: 0 0 auto;
+
+  color: #94a3b8;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+  border-radius: 3px;
+}
+
+#tabulator-grid .qcp-hf-icon:hover {
+  color: #475569;
+  background: #e2e8f0;
+}
+
+#tabulator-grid .qcp-hf-icon.qcp-hf-active {
+  color: #2563eb;
+  background: #eef2ff;
+}
+
+.qcp-hf-pop {
+  position: fixed;
+  z-index: 9999;
+  width: 248px;
+  max-height: 360px;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.18);
+  padding: 8px;
+  font-size: 12px;
+  color: #334155;
+}
+
+.qcp-hf-search {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 5px 8px;
+  margin-bottom: 6px;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  outline: none;
+}
+
+.qcp-hf-search:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.15);
+}
+
+.qcp-hf-list {
+  overflow: auto;
+  flex: 1 1 auto;
+  border: 1px solid #f1f5f9;
+  border-radius: 6px;
+}
+
+.qcp-hf-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+}
+
+.qcp-hf-item:hover {
+  background: #f8fafc;
+}
+
+.qcp-hf-all {
+  font-weight: 600;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.qcp-hf-val {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.qcp-hf-btns {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.qcp-hf-btn {
+  padding: 4px 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  background: #fff;
+}
+
+.qcp-hf-btn:hover {
+  background: #f1f5f9;
+}
+
+.qcp-hf-apply {
+  background: #2563eb;
+  color: #fff;
+  border-color: #2563eb;
+}
+
+.qcp-hf-apply:hover {
+  background: #1d4ed8;
+}
+
+/* ---------- Excel-style cell editor + fill handle ---------- */
+.qcp-cell-editor {
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 0px 0px;
+  border: none;
+  font: inherit;
+}
+
+.qcp-fill-handle {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: #2563eb;
+  border: 1px solid #2563eb;
+  cursor: crosshair;
+  z-index: 55;
+}
+
+#tabulator-grid .tabulator-row.qcp-fill-preview .tabulator-cell {
+  background-color: #eef2ff !important;
+}
+
+/* selection box around the active editable cell (Excel-like) */
+.qcp-sel-box {
+  position: absolute;
+  pointer-events: none;
+  z-index: 54;
+  border: 2px solid #2563eb;
+  box-sizing: border-box;
+}
+
+/* ---------- selection checkbox column (matches the External table) ---------- */
+#tabulator-grid .tabulator-cell.qcp-col-sel {
+  position: relative;
+}
+
+#tabulator-grid .tabulator-cell.qcp-col-sel input {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+}
+
+#tabulator-grid .tabulator-cell.qcp-col-sel input,
+#tabulator-grid .tabulator-header .tabulator-col[tabulator-field="_sel"] input {
+  accent-color: #2563eb;
+  cursor: pointer;
+}
+
+#tabulator-grid .tabulator-header .tabulator-col[tabulator-field="_sel"] input {
+  margin: 0;
+}
+
+/* opaque zebra on ALL frozen cells (checkbox, #, Global ID) so nothing
+   shows through while scrolling horizontally - colors = row zebra */
+#tabulator-grid .tabulator-row .tabulator-cell.tabulator-frozen {
+  background: #ffffff;
+}
+
+#tabulator-grid .tabulator-row.tabulator-row-even .tabulator-cell.tabulator-frozen {
+  background: #fafafa;
+}
+
+#tabulator-grid .tabulator-row:hover .tabulator-cell.tabulator-frozen {
+  background: #f8fafc;
+}
+
+/* frozen header cells stay opaque as well */
+#tabulator-grid .tabulator .tabulator-header .tabulator-col.tabulator-frozen {
+  background: #f1f5f9 !important;
+}
+
+#tabulator-grid .tabulator .tabulator-header .tabulator-col.tabulator-frozen:hover {
+  background: #eef2ff !important;
+}

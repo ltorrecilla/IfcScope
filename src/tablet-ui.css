@@ -1,0 +1,417 @@
+/* Optional tablet presentation. Desktop geometry remains unchanged. */
+#tablet-mode-toggle {
+  min-height: 48px;
+  width: 232px;
+  margin: 4px 12px;
+  flex-direction: row;
+  justify-content: flex-start;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+#tablet-mode-toggle[aria-pressed="true"] {
+  color: #1d4ed8;
+  background: #eef2ff;
+}
+
+#tablet-mode-toggle:focus-visible,
+.viewer-tablet button:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: -3px;
+}
+
+.tablet-toolbar,
+.tablet-tools-sheet,
+.tablet-tool-hint {
+  display: none;
+}
+
+.viewer-tablet {
+  --tablet-toolbar-height: 57px;
+}
+
+.viewer-tablet body {
+  height: 100dvh;
+}
+
+.viewer-tablet #app-sidebar nav>button:not(#nav-setup):not(#nav-viewer) {
+  display: none !important;
+}
+
+.viewer-tablet .viewer-controls,
+.viewer-tablet .viewer-gizmo-cluster,
+.viewer-tablet #three-container .viewport-gizmo {
+  display: none !important;
+}
+
+.viewer-tablet #three-container>canvas {
+  touch-action: none;
+}
+
+.viewer-tablet .tablet-toolbar {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(48px, 1fr));
+  overflow-x: auto;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 70;
+  padding: 4px max(8px, env(safe-area-inset-right)) max(4px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+  gap: 6px;
+  background: rgba(255, 255, 255, .98);
+  border-top: 1px solid #e2e8f0;
+  box-shadow: 0 -4px 18px #0f172a0d;
+}
+
+.tablet-toolbar-button {
+  min-width: 48px;
+  height: 48px;
+  min-height: 48px;
+  border-radius: 999px;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: white;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 600;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+
+.tablet-toolbar-button>span {
+  display: none;
+}
+
+.tablet-toolbar-button svg {
+  width: 24px;
+  height: 24px;
+  pointer-events: none;
+}
+
+.tablet-toolbar-button[aria-pressed="true"],
+.tablet-action[aria-pressed="true"] {
+  background: #eef2ff;
+  color: #1d4ed8;
+  border-color: #a5b4fc;
+}
+
+.tablet-toolbar-button:disabled,
+.tablet-action:disabled {
+  opacity: .4;
+  cursor: default;
+}
+
+.viewer-tablet .tablet-tools-sheet:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  position: absolute;
+  z-index: 65;
+  right: 12px;
+  bottom: var(--tablet-toolbar-height);
+  width: min(380px, calc(100% - 24px));
+  max-height: calc(100% - 110px);
+  overflow: hidden;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  box-shadow: 0 8px 32px #0f172a26;
+}
+
+.tablet-sheet-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 16px;
+  border-bottom: 1px solid #e2e8f0;
+  gap: 12px;
+}
+
+.tablet-sheet-header h2 {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.tablet-close,
+.tablet-action {
+  min-height: 52px;
+  padding: 12px 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  font-size: 15px;
+  background: white;
+  color: #334155;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+
+.tablet-sheet-body .tablet-action {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+}
+
+.tablet-sheet-body .tablet-action svg {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.tablet-close {
+  color: #1d4ed8;
+  border: none;
+}
+
+.tablet-sheet-body {
+  padding: 12px;
+  overflow-y: auto;
+  display: grid;
+  gap: 8px;
+}
+
+.tablet-section-height {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  font-size: 14px;
+  padding: 12px;
+}
+
+.tablet-section-height input {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-height: 48px;
+  accent-color: #2563eb;
+}
+
+.tablet-section-height input::-webkit-slider-thumb {
+  width: 28px;
+  height: 28px;
+}
+
+.viewer-tablet .tablet-tool-hint:not([hidden]) {
+  display: flex;
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  z-index: 55;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 12px;
+  border: 1px solid #bfdbfe;
+  background: #eef2ff;
+  color: #3730a3;
+  border-radius: 12px;
+  font-size: 14px;
+}
+
+.viewer-tablet #prop-popup,
+.viewer-tablet #classifier-popup,
+.viewer-tablet #settings-popup {
+  position: fixed;
+  top: 48px;
+  bottom: var(--tablet-toolbar-height);
+  left: auto;
+  right: 0;
+  width: min(420px, calc(100vw - var(--app-sidebar-w, 72px))) !important;
+  min-width: 0;
+  max-width: none;
+  z-index: 60;
+  transition: none;
+}
+
+.viewer-tablet #prop-popup.closed,
+.viewer-tablet #classifier-popup.closed,
+.viewer-tablet #settings-popup.closed {
+  display: none;
+}
+
+.viewer-tablet #prop-popup:not(.closed),
+.viewer-tablet #classifier-popup:not(.closed),
+.viewer-tablet #settings-popup:not(.closed) {
+  transform: none;
+}
+
+.viewer-tablet .properties-popup-header {
+  min-height: 64px;
+  font-size: 16px;
+}
+
+.viewer-tablet .prop-popup-close {
+  min-width: 52px;
+  min-height: 52px;
+  display: grid;
+  place-items: center;
+}
+
+.viewer-tablet .prop-popup-close svg {
+  width: 24px;
+  height: 24px;
+}
+
+.viewer-tablet #prop-popup-resize-handle,
+.viewer-tablet #fc-tabs,
+.viewer-tablet #settings-popup .settings-tabs {
+  display: none;
+}
+
+.viewer-tablet #prop-popup-content,
+.viewer-tablet #classifier-popup-content,
+.viewer-tablet #settings-popup-content {
+  min-height: 0;
+  overscroll-behavior: contain;
+  font-size: 14px;
+}
+
+.viewer-tablet #prop-popup-content .prop-row {
+  font-size: 14px;
+  padding: 10px 0;
+}
+
+.viewer-tablet #prop-popup-content .prop-section-title {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+}
+
+.viewer-tablet #prop-popup-tabs button,
+.viewer-tablet #classifier-popup button {
+  min-height: 48px;
+}
+
+.viewer-tablet #classifier-popup .classifier-row {
+  min-height: 52px;
+  grid-template-columns: 24px minmax(0, 1fr) auto;
+}
+
+.viewer-tablet #classifier-popup .classifier-row-model {
+  grid-template-columns: 24px minmax(0, 1fr) 74px auto;
+}
+
+.viewer-tablet #classifier-popup input[type="checkbox"] {
+  width: 24px;
+  height: 24px;
+}
+
+.viewer-tablet #classifier-popup select,
+.viewer-tablet .settings-select {
+  min-height: 48px;
+  font-size: 16px;
+}
+
+.viewer-tablet .settings-row {
+  min-height: 64px;
+  gap: 12px;
+}
+
+.viewer-tablet .settings-row-label {
+  font-size: 14px;
+}
+
+.viewer-tablet .settings-row-hint {
+  font-size: 12px;
+}
+
+.viewer-tablet .settings-check {
+  min-width: 52px;
+  min-height: 52px;
+  display: grid;
+  place-items: center;
+}
+
+.viewer-tablet .settings-check-box {
+  width: 28px;
+  height: 28px;
+}
+
+.viewer-tablet .settings-swatch {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.viewer-tablet #top-intro-section {
+  padding: 16px;
+  gap: 16px;
+}
+
+.viewer-tablet #top-intro-section>div {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.viewer-tablet #top-intro-section details,
+.viewer-tablet #ui-tag,
+.viewer-tablet #drop-mode-desc,
+.viewer-tablet #clear-cache-btn,
+.viewer-tablet #open-explorer-btn,
+.viewer-tablet #project-info-block {
+  display: none !important;
+}
+
+.viewer-tablet #top-intro-section button,
+.viewer-tablet #top-intro-section input[type="file"] {
+  min-height: 52px;
+  font-size: 14px;
+}
+
+.viewer-tablet #top-intro-section input:not([type="file"]),
+.viewer-tablet #top-intro-section select {
+  min-height: 44px;
+  font-size: 16px;
+}
+
+@media (orientation: portrait) {
+
+  .viewer-tablet #prop-popup,
+  .viewer-tablet #classifier-popup,
+  .viewer-tablet #settings-popup {
+    top: auto;
+    left: var(--app-sidebar-w, 72px);
+    right: 0;
+    width: auto !important;
+    height: min(52dvh, 520px);
+    border-radius: 18px 18px 0 0;
+  }
+}
+
+/* Larger labels and targets inside reused desktop panels. */
+.viewer-tablet .classifier-row-name {
+  min-width: 0;
+  font-size: 14px;
+  line-height: 1.35;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.viewer-tablet #classifier-popup .classifier-color-cell,
+.viewer-tablet #classifier-popup .classifier-color-picker,
+.viewer-tablet #classifier-popup .classifier-color-mode-btn,
+.viewer-tablet #classifier-popup .classifier-color-spacer {
+  display: none;
+}
+
+.viewer-tablet .settings-row {
+  flex-wrap: wrap;
+  /* Wrapped touch controls must contribute their full height to the scroller. */
+  flex-shrink: 0;
+}
+
+.viewer-tablet .settings-row-control {
+  max-width: 100%;
+}
+
+.viewer-tablet .settings-swatches {
+  flex-wrap: wrap;
+}
+
+.viewer-tablet .settings-check input[type="checkbox"] {
+  width: 28px;
+  height: 28px;
+}
