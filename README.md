@@ -1,6 +1,6 @@
 <h1><img src="https://raw.githubusercontent.com/ltorrecilla/liteaeco/refs/heads/main/img/favicon.ico" width="32"/> LiteAECO IfcScope</h1>
 
-# liteAECO IFC Viewer and audit tool
+## liteAECO IFC Viewer, coordination and audit tool
 
 Browser-based IFC viewing, auditing, and coordination.
 This source export excludes Project Hub.
@@ -10,7 +10,7 @@ See [export status](docs/export-status.md) before deployment.
 
 ## Features
 
-- IFC viewer.
+- IFC viewer with tablet mode.
 - Quality audits through IDS files and attribute editing.
 - Model based insight and dashboard.
 - Excel-backed external attributes, link data to model elements.
