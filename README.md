@@ -1,4 +1,5 @@
-# liteAECO IFC Viewer and Audit
+<h1><img src="https://raw.githubusercontent.com/ltorrecilla/liteaeco/refs/heads/main/img/favicon.ico" width="32"/> LiteAECO IfcScope</h1>
+# liteAECO IFC Viewer and audit tool
 
 Browser-based IFC viewing, auditing, and coordination.
 This source export excludes Project Hub.
@@ -8,12 +9,19 @@ See [export status](docs/export-status.md) before deployment.
 
 ## Features
 
-- IFC viewing and tablet controls.
-- Quality audits and attribute editing.
-- Excel-backed external attributes.
-- Coordination, clashes, and relationships.
+- IFC viewer.
+- Quality audits through IDS files and attribute editing.
+- Model based insight and dashboard.
+- Excel-backed external attributes, link data to model elements.
+- Align and reposition models automatically through coordination pyramid.
+- Coordination, clashes, and relationships between elements.
+- Compare models and elements between versions.
+- Compare discrepancies between disciplines like architecture and structure.
 - BCF issues and coordination-pack reading.
-- IFC subset and geometry exports.
+- IFC subset and geometry exports, with option to reduce size.
+- Merge IFC and export them as new models.
+- Export DXF floorplans and facades directly from the model.
+- Export 3d geometry as OBJ and GBL.
 
 ## Development
 
