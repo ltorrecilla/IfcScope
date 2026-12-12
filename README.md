@@ -1,56 +1,47 @@
-<p align="center">
-  <a href="https://liteaeco.com/">LiteAeco website</a>
-  |
-  <a href="https://liteaeco.com/news/">News</a>
-  |
-  <a href="https://liteaeco.com/info/about.html">About</a>
-  |
-  <a href="https://liteaeco.com/info/faqs.html">FAQ</a>
-  |
-  <a href="https://liteaeco.com/info/fund.html">Support</a>
-</p>
+# liteAECO IFC Viewer and Audit
 
-<h1><img src="https://raw.githubusercontent.com/ltorrecilla/liteaeco/refs/heads/main/img/favicon.ico" width="32"/> Open Source AECO Tools</h1>
+Browser-based IFC viewing, auditing, and coordination.
+This source export excludes Project Hub.
 
-## What you will find:
-[**liteAECO**](https://liteAECO.com/tools/ifc-viewer-audit.html) · [live](https://liteAECO.com/)
-> Here you can find all the files and documentation of the IFC Viewer to continue the development, including all files to deploy it on your own server.
-- IFCScope
-  - The IFC Viewer is based on web-ifc, more specific the ThatOpen Engine
-  - Coordinate several Ifc Models
-  - Explore attributes and export element list and schedules
-  - Run clash detection over the pairs you want with filtering options
-  - Link external excel data to elements in the model
-  - Create BCF files or review existing ones
+**Status: source preparation; not release-ready.**
+See [export status](docs/export-status.md) before deployment.
 
-- Source repo, not dist/. Built from the import graph of the page + main.js (2026-10-19).
-  - Root
-  - package.json, package-lock.json
-  - vite.config.js
+## Features
 
-- Runtime assets (from npm, at build time)
-  - web-ifc wasm: served from /src/ (getWasmBasePath() in main.js). Check how it lands in src/ (copy step or public folder) and keep that in the repo.
-  - Fragments worker: OBC.FragmentsManager.getWorker() loads from unpkg; src/worker.mjs copy also built.
-  - cls_worker.js: copied as a plain file (worker URL built at runtime).
-- npm packages (versions from package.json)
-  - three, three-viewport-gizmo
-  - @thatopen/components, @thatopen/components-front, @thatopen/fragments (3.4.5), @thatopen/ui
-  - web-ifc (0.0.77, pinned)
-- CDN (no files)
-  - Tailwind (cdn.tailwindcss.com)
-  - Tabulator 6.2.1 (cdnjs)
+- IFC viewing and tablet controls.
+- Quality audits and attribute editing.
+- Excel-backed external attributes.
+- Coordination, clashes, and relationships.
+- BCF issues and coordination-pack reading.
+- IFC subset and geometry exports.
 
-## Support the development
-Making BIM available for free & open-source, you can support the project via:
+## Development
 
-[![Ko-fi](https://img.shields.io/badge/%E2%98%95-ko-fi)](https://ko-fi.com/ltorrecilla)
+Use Node.js 22.12+ or another supported runtime.
+The locked Vite requirement is `^20.19.0 || >=22.12.0`.
 
-## Contact
+```sh
+npm ci
+npm run dev
+```
 
-- LiteAECO: [liteAECO](https://liteAECO.com)  
-- LinkedIn: [Luis Torrecilla](https://www.linkedin.com/in/ltorrecilla)  
-- Email: hello@liteaeco.com
+Open http://localhost:5173/tools/ifc-viewer-audit.html.
 
-## Want to help?
+## Build status
 
-You are welcome! Please get in contact at hello@liteaeco.com
+`npm run build` builds the viewer only.
+Static deployment packaging remains unfinished.
+The generated `dist/` currently omits required scripts.
+Do not deploy it by itself.
+
+Tailwind and Tabulator use CDNs.
+The fragments worker loads from unpkg.
+Offline operation is not currently supported.
+Optional analytics stays off without configuration.
+
+## License
+
+Copyright 2026 Luis Torrecilla (liteAECO).
+Project code uses [Apache-2.0](LICENSE).
+Third-party components retain their own licenses.
+Their notice inventory still needs completion.
