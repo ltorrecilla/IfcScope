@@ -1,4 +1,5 @@
 <h1><img src="https://raw.githubusercontent.com/ltorrecilla/liteaeco/refs/heads/main/img/favicon.ico" width="32"/> LiteAECO IfcScope</h1>
+
 # liteAECO IFC Viewer and audit tool
 
 Browser-based IFC viewing, auditing, and coordination.
